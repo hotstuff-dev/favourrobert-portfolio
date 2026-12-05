@@ -4,3 +4,7 @@ preview/
 getinboxzero-welcome-activation.md
 rillwork-*.md
 "assets - Shortcut.lnk"
+# Old drafts not linked from the site — kept in the repo, excluded from deployment.
+work/full/
+work/blinkmetrics-lead-capture.html
+assets/work/src/

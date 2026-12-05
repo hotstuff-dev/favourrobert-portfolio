@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Welcome &amp; User Activation · Favour Robert</title>
+<meta name="description" content="A five-email welcome and activation flow built around one milestone: first real value in the product." />
+<link rel="icon" href="../assets/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body id="top">
+
+<header class="nav">
+ <div class="nav__inner">
+ <a class="wordmark" href="../index.html" aria-label="Favour Robert — home">
+ favour<span class="wordmark__dot" aria-hidden="true"></span>
+ </a>
+ <a class="case-nav-back" href="../index.html#work">
+ <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ All work
+ </a>
+ </div>
+</header>
+
+<main class="wrap">
+
+<article class="case">
+
+ <header class="case__head">
+ <p class="case__cat">Lifecycle · Welcome &amp; activation · 5 emails</p>
+ <h1 class="case__title">Welcome &amp; User <em>Activation</em></h1>
+ <p class="case__lede">
+ Two welcome emails, two onboarding emails, one activation email. Each one is tied to an action, not to a day on the calendar.
+ </p>
+ <div class="case__meta">
+ <span><b>Category</b> &nbsp;Automation Strategy</span>
+ <span><b>Length</b> &nbsp;5 emails</span>
+ <span><b>Deliverables</b> &nbsp;Journey map, copy, segments, triggers</span>
+ <span><b>Milestone</b> &nbsp;First rule applied to a real email</span>
+ </div>
+ </header>
+
+ <section class="case__body">
+ <h2>The situation</h2>
+ <div class="case__prose">
+ <p>Signing up for an inbox tool is easy. Getting anything out of it takes a second step: connect an account, set up a rule, and let it do something to a real message. People stop in the space between those two steps.</p>
+ <p>The onboarding emails assumed progress. They read like a tour of features and arrived on a schedule, whether the reader had connected an account or not. A user who had already done the work got the same "start here" email as one who had not opened the product.</p>
+ </div>
+ </section>
+
+ <section class="case__body">
+ <h2>What I built</h2>
+ <div class="case__prose">
+ <p>One activation milestone, one journey map from signup to that milestone, and five emails split into three jobs.</p>
+ <ul>
+ <li><strong>Welcome, 2 emails:</strong> say what the product will do and ask for one action.</li>
+ <li><strong>Onboarding, 2 emails:</strong> connect the account and create the first rule, then see the first result. Each email assumes only the step before it.</li>
+ <li><strong>Activation, 1 email:</strong> confirm the milestone has happened, then offer one next step that is worth taking.</li>
+ <li><strong>Behavioural segments:</strong> account connected or not, rule created or not, milestone reached or not.</li>
+ <li><strong>Triggers and timing:</strong> each send follows an action or a period of inactivity, and stops when the action happens.</li>
+ </ul>
+ <p><a href="../docs/rillwork-activation.html" target="_blank" rel="noopener"><strong>Read the full case, with all five emails in copy →</strong></a></p>
+ </div>
+ </section>
+
+ <figure class="case__figure">
+ <img src="../assets/work/getinboxzero-welcome-1.png" alt="First welcome email from the Getinboxzero activation flow" loading="lazy"
+ onerror="this.closest('figure').hidden = true" />
+ <figcaption>Welcome email 1: one promise, one action.</figcaption>
+ </figure>
+
+ <section class="case__body">
+ <h2>Decisions</h2>
+ <div class="case__prose">
+ <p><strong>One milestone, not three.</strong> Connecting an account is a setup step, not the point of the product. The line is drawn at the first rule applied to a real email, because that is where a reader gets something back.</p>
+ <p><strong>Behaviour over calendar.</strong> Someone who connects an account on day one should not get the "connect your account" email on day three. Every send either follows an action or follows silence.</p>
+ <p><strong>No feature tour.</strong> The emails do not describe everything the product can do. They describe the next thing the reader needs to do, which is a much shorter job.</p>
+ <p><strong>Stop when it works.</strong> Reaching the milestone ends the onboarding track. The last email has a different job, and is not a reward for reading five emails.</p>
+ </div>
+ </section>
+
+ <section class="case__body">
+ <h2>What I'd test</h2>
+ <div class="case__prose">
+ <p>The milestone is the biggest assumption in the project. If the first useful moment is something other than the first rule, the whole sequence is aimed at the wrong action. I would check where users actually spend time before they come back a second time.</p>
+ <p>Then I would test welcome email 2 against a shorter version that asks for the action in one line. The measure is time from signup to first rule, not opens or clicks along the way.</p>
+ </div>
+ </section>
+
+ <nav class="case__next" aria-label="Project navigation">
+ <div class="case__next-links">
+ <div>
+ <p class="case__next-label">Previous</p>
+ <a href="rillwork-lead-capture.html" aria-label="Previous project: Lead Capture &amp; Nurture"><span class="case__next-title">← Lead Capture</span></a>
+ </div>
+ <div>
+ <p class="case__next-label">Next</p>
+ <a href="../docs/rillwork-trial-conversion.html" aria-label="Next project: Free Trial Conversion"><span class="case__next-title">Trial Conversion →</span></a>
+ </div>
+ </div>
+ <a class="btn btn--ghost" href="../index.html#contact">Get in touch</a>
+ </nav>
+
+</article>
+
+</main>
+
+<footer class="foot">
+ <div class="wrap foot__inner">
+ <a class="wordmark wordmark--foot" href="../index.html">favour<span class="wordmark__dot" aria-hidden="true"></span></a>
+ <p class="foot__meta">Favour Robert · Lagos, Nigeria</p>
+ <a class="foot__top" href="#top">Back to top ↑</a>
+ </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Retention &amp; Win-Back · Favour Robert</title>
+<!--
+  Google Docs version of the Retention & Win-Back case.
+
+  How to use it: open this file in Chrome, select all, copy and paste into a
+  blank Google Doc. Colours, headings, lists and tables carry over; the layout
+  is deliberately one column with no flex or grid so Docs can read it.
+  To share as a PDF instead, Print → Save as PDF.
+
+  Colours are the portfolio's own tokens: cream ground, near-black ink, one
+  orange accent used only for section numbers, rules and table heads.
+-->
+<style>
+  :root {
+    --cream:      #F3EEE3;
+    --cream-deep: #EAE2D2;
+    --ink:        #111111;
+    --orange:     #D9541E;
+    --muted:      #5A564F;
+    --line:       #D6CDBA;
+  }
+  html { background: var(--cream); }
+  body {
+    margin: 0 auto;
+    max-width: 760px;
+    padding: 72px 48px 96px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Inter Tight", Inter, system-ui, sans-serif; color: var(--ink); }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  h1 em { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; }
+  .kicker {
+    margin: 0 0 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background: var(--orange);
+  }
+  .lede { margin: 0; font-size: 19px; line-height: 1.55; color: #33302B; max-width: 56ch; }
+  .meta {
+    display: block;
+    margin: 26px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .meta span { margin-right: 28px; display: inline-block; margin-bottom: 6px; }
+  h2 {
+    margin: 56px 0 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  h2 .n { color: var(--orange); margin-right: 6px; }
+  h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 600; }
+  h4 { margin: 26px 0 4px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-size: 15px; }
+  caption {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 8px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--orange);
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+  /* Flow diagram. One single-column table so Docs can paste it: node rows draw
+     the trunk and the collapse keeps the arrows reading as one connected tree. */
+  table.flow {
+    margin: 10px 0 18px;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+  }
+  table.flow tr > td:only-child { text-align: center; }
+  table.flow td {
+    border: 1px solid var(--ink);
+    padding: 7px 14px;
+    background: var(--cream);
+    vertical-align: middle;
+  }
+  table.flow td.node { font-weight: 500; }
+  table.flow td.decision { background: var(--cream-deep); font-style: italic; }
+  table.flow td.arrow { border: 0; padding: 3px 0; text-align: center; font-size: 14px; line-height: 1; }
+  table.flow td.split { border: 0; padding: 0; text-align: center; }
+  table.flow td.split table { width: 100%; margin: 0; border-collapse: collapse; }
+  table.flow td.split table td { border: 1px solid var(--ink); text-align: left; background: var(--cream); }
+  table.flow td.split table td b {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+  }
+  .topper-note { font-size: 13px; color: var(--muted); margin: -6px 0 20px; }
+
+  /* Raw email copy as <details> rows: the subject line is the index, the copy
+     opens beneath it and the first one is open so the shape is obvious. */
+  .email { border-top: 1px solid var(--line); }
+  .email:last-of-type { border-bottom: 1px solid var(--line); }
+  .email__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 14px 26px 14px 0;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+  }
+  .email__head::-webkit-details-marker { display: none; }
+  .email__head::after {
+    content: "+";
+    position: absolute;
+    right: 2px;
+    top: 12px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--orange);
+    font-weight: 400;
+  }
+  .email[open] .email__head::after { content: "\2013"; }
+  .email__num { font-size: 12px; letter-spacing: 0.08em; color: var(--orange); font-weight: 600; }
+  .email__job { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .email__subject { flex: 1 1 100%; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .email__row { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+  .email__body {
+    margin: 10px 0 26px;
+    padding: 18px 20px;
+    background: var(--cream-deep);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+  }
+  .email__body p:last-child { margin-bottom: 0; }
+  .placeholder { color: var(--orange); }
+  .foot-rule { margin: 64px 0 20px; border: 0; border-top: 1px solid var(--line); }
+  .sign { font-size: 14px; color: var(--muted); }
+  .sign b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
+
+  /* ── Mobile ───────────────────────────────────────────────── */
+
+  /* Narrow screens: the fixed 48px gutters and the 420px flow minimum were
+     wider than a phone, so the page could slide sideways. Gutters shrink with
+     the viewport, the heading scales down and the flow tables and email panels
+     give up their minimums so they sit inside the column. */
+  @media (max-width: 640px) {
+    body {
+      padding: 40px 20px 64px;
+      max-width: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    h1 { font-size: 30px; }
+    .lede { font-size: 17px; }
+    h2 { margin-top: 40px; font-size: 20px; }
+    .meta span { display: block; margin-right: 0; }
+    table.flow { min-width: 0; width: 100%; }
+    table.flow td { padding: 7px 10px; }
+    table.flow td.split table td { padding: 7px 10px; }
+    .foot-rule { margin-top: 48px; }
+  }
+
+  @media (max-width: 460px) {
+    .email__head { padding-right: 22px; }
+    .email__body { padding: 14px 14px; margin: 8px 0 20px; }
+    table.flow td.split table,
+    table.flow td.split table tbody,
+    table.flow td.split table tr { display: block; }
+    table.flow td.split table td { display: block; border-top: 0; }
+    table.flow td.split table td:first-child { border-top: 1px solid var(--ink); }
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Case study · Retention &amp; win-back</p>
+<h1>Retention &amp; <em>Win-Back</em></h1>
+<p class="lede">Four behaviours that look similar from a dashboard and need four different emails. The segmentation does the work here, so no customer receives a message written for a situation they are not in.</p>
+<p class="meta">
+  <span><b>Product</b> Rillwork</span>
+  <span><b>Industry</b> B2B SaaS</span>
+  <span><b>Focus</b> Retention, win-back, upsell, feedback</span>
+  <span><b>Deliverables</b> Four journeys, eight emails, segments, entry and exit rules, suppression, measurement</span>
+</p>
+
+<h2><span class="n">01.</span>The project</h2>
+<p>Rillwork keeps work visible by giving every task one owner, a status and a named blocker on anything stuck. That is the whole product. A team either adopts it as the place where work is tracked, or it becomes one more board nobody opens.</p>
+<p>Paying is not the same as using. Some customers keep paying months after their board stopped reflecting reality. Others go quiet without cancelling. A few get real value and are ready for more. And some leave without saying why, which is the most expensive silence of the four.</p>
+<p>The challenge is not writing four sets of emails. It is making sure the right one arrives. A customer whose usage is falling should not receive an upgrade offer. A customer who opens the board every morning should not be told it has been a while. Both mistakes are common. Both come from sending to a list rather than to a behaviour.</p>
+
+<h2><span class="n">02.</span>Customer segments</h2>
+<p>Four segments, defined by behaviour rather than by subscription age. Each one maps to exactly one journey.</p>
+
+<table>
+  <caption>Segments and the journey each one enters</caption>
+  <tr><th>Segment</th><th>Definition</th><th>Journey</th></tr>
+  <tr><td>Drifting</td><td>Paying customers whose login frequency and task activity are declining</td><td>Retention</td></tr>
+  <tr><td>Quiet</td><td>Paying or recently lapsed customers with no meaningful activity for a defined period</td><td>Win-back</td></tr>
+  <tr><td>Engaged</td><td>Paying customers who use Rillwork consistently and get value from their current plan</td><td>Upsell</td></tr>
+  <tr><td>At risk or cancelled</td><td>Customers approaching cancellation, or who have cancelled while there is still a chance to understand why</td><td>Feedback</td></tr>
+</table>
+
+<h2><span class="n">03.</span>The four journeys</h2>
+
+<table class="flow">
+  <caption>Lifecycle flow · one customer state, one journey</caption>
+  <tr><td class="node" colspan="2">Customer is paying</td></tr>
+  <tr><td class="arrow" colspan="2">↓</td></tr>
+  <tr><td class="decision" colspan="2">What is the customer's activity doing?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Declining</b>Journey 1 · Retention</td>
+      <td><b>Stopped</b>Journey 2 · Win-back</td>
+      <td><b>Holding</b>Journey 3 · Upsell</td>
+      <td><b>Leaving</b>Journey 4 · Feedback</td>
+    </tr></table>
+  </td></tr>
+  <tr><td class="arrow" colspan="2">↓</td></tr>
+  <tr><td class="decision" colspan="2">Has the behaviour changed?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Yes</b>Exit the journey at once</td>
+      <td><b>No</b>Send the second email</td>
+    </tr></table>
+  </td></tr>
+  <tr><td class="arrow" colspan="2">↓</td></tr>
+  <tr><td class="node" colspan="2">Journey ends · activity, upgrade, reply or unsubscribe</td></tr>
+</table>
+<p class="topper-note">No journey runs on a fixed calendar. Each one starts on a behaviour and ends on a behaviour, which is why the second email can be withdrawn mid-sequence.</p>
+
+<table>
+  <caption>Journey, segment and exit at a glance</caption>
+  <tr><th>Journey</th><th>Segment</th><th>Emails</th><th>Entry</th><th>Exit</th></tr>
+  <tr><td>Retention</td><td>Drifting</td><td>2</td><td>Activity declines against the account's own baseline</td><td>Activity returns, cancellation or unsubscribe</td></tr>
+  <tr><td>Win-back</td><td>Quiet or lapsed</td><td>2</td><td>No meaningful activity for a defined period</td><td>Reactivation, unsubscribe or end of journey</td></tr>
+  <tr><td>Upsell</td><td>Engaged</td><td>2</td><td>Consistent usage plus a limit the account is close to</td><td>Upgrade, ineligibility or unsubscribe</td></tr>
+  <tr><td>Feedback</td><td>At risk or cancelled</td><td>2</td><td>Cancellation started or completed</td><td>Reply, reactivation, unsubscribe or end of journey</td></tr>
+</table>
+<p><strong>Goal:</strong> every journey responds to a different customer situation. Every email moves that situation forward.</p>
+
+<h2><span class="n">04.</span>The eight emails, in full</h2>
+
+<h3>Journey 1 · Retention</h3>
+<p>The customer is still paying and still opening Rillwork, just less. The job is to name the change without making it feel like an accusation.</p>
+
+<details class="email" open>
+  <summary class="email__head">
+    <span class="email__num">R1</span>
+    <span class="email__job">Drifting · first send</span>
+    <span class="email__subject">Has your team's workflow changed?</span>
+  </summary>
+  <p class="email__row">Preheader: One task update is enough to start again.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>Your team's board has been quieter over the last few weeks.</p>
+    <p>Maybe work has moved somewhere else. Or perhaps the board no longer reflects what everyone is actually working on.</p>
+    <p>Either way, here's a simple place to start.</p>
+    <p>Pick one task someone has been asking about and update its status. If someone else is handling it, mark it as waiting and add their name.</p>
+    <p>It might seem like a small update, but it gives the team a clearer picture of what's happening without having to ask around.</p>
+    <p><strong>[Open my board]</strong></p>
+    <p>And if Rillwork has stopped fitting the way your team works, just reply and tell me. I'd rather understand what's changed than keep sending you reminders.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">R2</span>
+    <span class="email__job">Drifting · 7 days later, no recovery</span>
+    <span class="email__subject">Did something change?</span>
+  </summary>
+  <p class="email__row">Preheader: One question, then I'll stop.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>I reached out a few days ago because your team's board had become quieter.</p>
+    <p>I don't want to keep sending reminders if something about Rillwork isn't working for you. So I'll ask once: what's getting in the way?</p>
+    <p>Maybe work has moved to another tool. Maybe your team has changed. Or maybe the board just stopped reflecting what's actually happening.</p>
+    <p>Reply with whichever comes closest. If it's something else, I'd like to hear that too.</p>
+    <p>And if you'd rather leave it here, that's completely fine. This will be my last email about getting your team back on the board.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<h3>Journey 2 · Win-back</h3>
+<p>The board has stopped moving entirely. Two emails, then it ends, because a third would turn a save attempt into pestering.</p>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">W1</span>
+    <span class="email__job">Quiet or lapsed · first send</span>
+    <span class="email__subject">Is your team still keeping track of work?</span>
+  </summary>
+  <p class="email__row">Preheader: Your board picks up where you left it.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>It's been a few weeks since anyone on your team opened Rillwork.</p>
+    <p>When you first set up your board, the idea was simple: give every task an owner, a status and a clear explanation of what's holding it up.</p>
+    <p>If that is still something your team needs, you can pick up where you left off.</p>
+    <p>Start by opening your board and reviewing a few tasks. Update their statuses and make sure the right people are assigned.</p>
+    <p><strong>[Open my board]</strong></p>
+    <p>And if your team's process has changed and Rillwork no longer fits, just reply and tell me. I'd like to understand what changed.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">W2</span>
+    <span class="email__job">Quiet or lapsed · 14 days later, no return</span>
+    <span class="email__subject">We'll leave it here</span>
+  </summary>
+  <p class="email__row">Preheader: No reply needed.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>This is my last email about getting your team back on Rillwork.</p>
+    <p>If you want to pick things up again, your board is there when you're ready. Open it, see where things stand and decide whether it still fits how your team works.</p>
+    <p><strong>[Open my board]</strong></p>
+    <p>If not, that's completely fine. No reply needed.</p>
+    <p>You won't receive another win-back email from me about this.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<h3>Journey 3 · Upsell</h3>
+<p>The customer is getting value and is close to a limit. Both emails have to be specific about which limit, or they read as a generic upgrade nudge and undo the trust the usage built.</p>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">U1</span>
+    <span class="email__job">Engaged · first send</span>
+    <span class="email__subject">Is your team getting bigger?</span>
+  </summary>
+  <p class="email__row">Preheader: When more people need to see the same tasks.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>Your team has been using Rillwork consistently. More people are getting involved in the work on your boards.</p>
+    <p>That's usually a good sign. It can also mean your current plan is starting to feel a little restrictive.</p>
+    <p>When more people need to keep track of tasks, owners and blockers, having everyone in the same place becomes even more important.</p>
+    <p>If you're approaching your current plan's member limit, it might be worth looking at the next plan.</p>
+    <p><strong>[See what the next plan includes]</strong></p>
+    <p>If your current setup still works for everyone, there's no reason to change it. Your plan stays exactly as it is.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">U2</span>
+    <span class="email__job">Engaged · 10 days later, no upgrade</span>
+    <span class="email__subject">Give your team more room</span>
+  </summary>
+  <p class="email__row">Preheader: What the next plan gives you.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>I wanted to follow up on the plan upgrade I mentioned.</p>
+    <p>As more people get involved in your team's work, having enough room for everyone to follow tasks and see what's holding them up becomes important.</p>
+    <p>The next Rillwork plan gives your team more room to bring people into the same workflow without splitting updates across different places.</p>
+    <p><strong>[Compare plans]</strong></p>
+    <p>If your current plan isn't holding anything back, there's no need to upgrade. This will be my last email about it.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<h3>Journey 4 · Feedback</h3>
+<p>The customer is leaving. The only useful thing left is the reason. It only comes if the email clearly stops selling.</p>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">F1</span>
+    <span class="email__job">At risk or cancelled · first send</span>
+    <span class="email__subject">Before you leave, can I ask something?</span>
+  </summary>
+  <p class="email__row">Preheader: No pitch in this one.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p><span class="placeholder">[Conditional: I noticed you're considering cancelling your Rillwork subscription. / I saw that you've cancelled your Rillwork subscription.]</span></p>
+    <p>I'm not going to try to talk you out of it in this email. I'd just like to understand what changed.</p>
+    <p>When you first joined Rillwork, what were you hoping it would help your team keep track of?</p>
+    <p>And where did the experience fall short?</p>
+    <p>You can reply with as much or as little as you'd like. Your response comes directly to me, not a form.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">F2</span>
+    <span class="email__job">At risk or cancelled · follow-up, no reply</span>
+    <span class="email__subject">One last question</span>
+  </summary>
+  <p class="email__row">Preheader: One sentence is enough.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>One follow-up, then I'll leave it here.</p>
+    <p>Looking back, what's one thing Rillwork could have done differently to make it more useful to your team?</p>
+    <p>A sentence is plenty. I'd appreciate the honesty.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<h2><span class="n">05.</span>Automation and decision logic</h2>
+<p>The rules below are what stop two journeys overlapping. Every one of them removes an email rather than adding one.</p>
+
+<table>
+  <caption>Suppression and exclusion rules</caption>
+  <tr><th>Rule</th><th>Why it exists</th></tr>
+  <tr><td>Engaged customers never enter win-back</td><td>Telling an active user it has been a while is the fastest way to make them doubt the product</td></tr>
+  <tr><td>Drifting customers never enter upsell</td><td>An upgrade ask to someone whose usage is falling reads as a sales email in a support moment</td></tr>
+  <tr><td>Reactivation removes win-back immediately</td><td>The first email after someone returns belongs to a different journey, or to none</td></tr>
+  <tr><td>Upgrade removes upsell immediately</td><td>The second email would otherwise contradict the first</td></tr>
+  <tr><td>A reply removes the feedback sequence</td><td>A customer who answered has been heard. The second question then reads as a form</td></tr>
+  <tr><td>Unsubscribe suppresses all four journeys</td><td>Applies without exception</td></tr>
+  <tr><td>One lifecycle email per customer per 24 hours</td><td>A customer cannot be drifting and engaged in the same week. The cap enforces it when the segments disagree</td></tr>
+</table>
+
+<h2><span class="n">06.</span>Segmentation signals</h2>
+<p>Eligibility comes from behaviour in the product, not from email engagement. A customer who opens every email and never opens the board is a win-back candidate, not an engaged one.</p>
+
+<table>
+  <caption>Signals available per segment</caption>
+  <tr><th>Signal</th><th>What it decides</th></tr>
+  <tr><td>Login frequency</td><td>Whether the customer is drifting or quiet</td></tr>
+  <tr><td>Task creation and updates</td><td>The activity baseline each account is measured against</td></tr>
+  <tr><td>Changes to task statuses</td><td>Whether the board is still moving work forward</td></tr>
+  <tr><td>Blocked or waiting tasks</td><td>Whether there is stalled work worth an email about</td></tr>
+  <tr><td>Team activity on shared boards</td><td>Whether adoption sits with one person or the team</td></tr>
+  <tr><td>Subscription and renewal status</td><td>Whether the customer is paying, lapsed or at risk</td></tr>
+  <tr><td>Cancellation status</td><td>Entry to the feedback journey</td></tr>
+  <tr><td>Current plan and upgrade eligibility</td><td>Whether an upsell email is permitted at all</td></tr>
+</table>
+<p>The inactivity thresholds and the activity definitions have to be agreed before anything is built. They cannot be arbitrary. No email in this sequence works if they are.</p>
+
+<h2><span class="n">07.</span>Testing and measurement</h2>
+<p>Measure what the email was supposed to change, not how many people opened it.</p>
+
+<table>
+  <caption>What each journey is measured on</caption>
+  <tr><th>Journey</th><th>Primary measure</th><th>Why not open rate</th></tr>
+  <tr><td>Retention</td><td>Percentage who return to meaningful activity within 30 days</td><td>The email's job is behaviour</td></tr>
+  <tr><td>Win-back</td><td>Reactivation rate, plus whether the account is still active 30 days later</td><td>A reactivation that lapses again is not a save</td></tr>
+  <tr><td>Upsell</td><td>Upgrade rate among eligible customers plus expansion revenue</td><td>Conversion only means something against eligibility</td></tr>
+  <tr><td>Feedback</td><td>Reply rate and the recurring themes in the answers</td><td>The asset is the reason, not the count</td></tr>
+</table>
+
+<h3>What I would test first, in this order</h3>
+<ol>
+  <li><strong>The retention trigger.</strong> How early should declining activity be recognised? Test a shorter baseline window. Earlier is only better if it does not read as surveillance of one quiet week.</li>
+  <li><strong>Win-back's close against a softer close.</strong> This decides whether the journey earns a second email at all.</li>
+  <li><strong>Upsell eligibility.</strong> Do upgrades happen among customers already at a limit, or does the email create demand that was not there? If the latter, the segment definition is wrong.</li>
+  <li><strong>Feedback's first question against its second.</strong> If F2 produces nothing F1 did not, the journey is one email long and should be.</li>
+</ol>
+<p>What I would not test yet: subject lines. A subject line test on an audience the segmentation has not settled produces a number with no meaning behind it.</p>
+
+<h2><span class="n">08.</span>Strategic principle</h2>
+<p>The goal is not to send more email. It is to recognise what a customer is doing, work out what they need next and make sure each message has a reason to exist.</p>
+<p>A drifting customer needs help finding value again. A quiet customer needs a reason to return. An engaged customer may be ready to expand. A departing customer deserves to be heard.</p>
+<p>Every journey answers a different situation. Every email moves that situation one step forward. When an email cannot do that, it should not be sent.</p>
+
+<hr class="foot-rule" />
+<p class="sign"><b>Sam</b>Founder, Rillwork. Written by Favour Robert as a portfolio case study. Rillwork is a fictional product and no customer data, revenue or retention figures appear anywhere in this document.</p>
+
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Trial Conversion · Favour Robert</title>
+<!--
+  Google Docs version of the Free Trial Conversion case.
+
+  How to use it: open this file in Chrome, select all, copy and paste into a
+  blank Google Doc. Colours, headings, lists and tables carry over; the layout
+  is deliberately one column with no flex or grid so Docs can read it.
+  To share as a PDF instead, Print → Save as PDF.
+
+  Colours are the portfolio's own tokens: cream ground, near-black ink, one
+  orange accent used only for section numbers, rules and table heads.
+-->
+<style>
+  :root {
+    --cream:      #F3EEE3;
+    --cream-deep: #EAE2D2;
+    --ink:        #111111;
+    --orange:     #D9541E;
+    --muted:      #5A564F;
+    --line:       #D6CDBA;
+  }
+  html { background: var(--cream); }
+  body {
+    margin: 0 auto;
+    max-width: 760px;
+    padding: 72px 48px 96px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Inter Tight", Inter, system-ui, sans-serif; color: var(--ink); }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  h1 em { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; }
+  .kicker {
+    margin: 0 0 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background: var(--orange);
+  }
+  .lede { margin: 0; font-size: 19px; line-height: 1.55; color: #33302B; max-width: 56ch; }
+  .meta {
+    display: block;
+    margin: 26px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .meta span { margin-right: 28px; display: inline-block; margin-bottom: 6px; }
+  h2 {
+    margin: 56px 0 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  h2 .n { color: var(--orange); margin-right: 6px; }
+  h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 600; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-size: 15px; }
+  caption {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 8px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--orange);
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+  /* Flow diagram. One single-column table so Docs can paste it: node rows draw
+     the trunk and the collapse keeps the arrows reading as one connected tree. */
+  table.flow {
+    margin: 10px 0 18px;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+  }
+  table.flow tr > td:only-child { text-align: center; }
+  table.flow td {
+    border: 1px solid var(--ink);
+    padding: 7px 14px;
+    background: var(--cream);
+    vertical-align: middle;
+  }
+  table.flow td.node { font-weight: 500; }
+  table.flow td.decision { background: var(--cream-deep); font-style: italic; }
+  table.flow td.arrow { border: 0; padding: 3px 0; text-align: center; font-size: 14px; line-height: 1; }
+  table.flow td.split { border: 0; padding: 0; text-align: center; }
+  table.flow td.split table { width: 100%; margin: 0; border-collapse: collapse; }
+  table.flow td.split table td { border: 1px solid var(--ink); text-align: left; background: var(--cream); }
+  table.flow td.split table td b {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+  }
+  .topper-note { font-size: 13px; color: var(--muted); margin: -6px 0 20px; }
+
+  /* Raw email copy as <details> rows: the subject line is the index, the copy
+     opens beneath it and the first one is open so the shape is obvious. */
+  .email { border-top: 1px solid var(--line); }
+  .email:last-of-type { border-bottom: 1px solid var(--line); }
+  .email__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 14px 26px 14px 0;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+  }
+  .email__head::-webkit-details-marker { display: none; }
+  .email__head::after {
+    content: "+";
+    position: absolute;
+    right: 2px;
+    top: 12px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--orange);
+    font-weight: 400;
+  }
+  .email[open] .email__head::after { content: "\2013"; }
+  .email__num { font-size: 12px; letter-spacing: 0.08em; color: var(--orange); font-weight: 600; }
+  .email__job { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .email__subject { flex: 1 1 100%; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .email__row { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
+  .email__body {
+    margin: 10px 0 26px;
+    padding: 18px 20px;
+    background: var(--cream-deep);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+  }
+  .email__body p:last-child { margin-bottom: 0; }
+  .placeholder { color: var(--orange); }
+  .foot-rule { margin: 64px 0 20px; border: 0; border-top: 1px solid var(--line); }
+  .sign { font-size: 14px; color: var(--muted); }
+  .sign b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
+
+  /* ── Mobile ───────────────────────────────────────────────── */
+
+  /* Narrow screens: the fixed 48px gutters and the 420px flow minimum were
+     wider than a phone, so the page could slide sideways. Gutters shrink with
+     the viewport, the heading scales down and the flow tables and email panels
+     give up their minimums so they sit inside the column. */
+  @media (max-width: 640px) {
+    body {
+      padding: 40px 20px 64px;
+      max-width: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    h1 { font-size: 30px; }
+    .lede { font-size: 17px; }
+    h2 { margin-top: 40px; font-size: 20px; }
+    .meta span { display: block; margin-right: 0; }
+    table.flow { min-width: 0; width: 100%; }
+    table.flow td { padding: 7px 10px; }
+    table.flow td.split table td { padding: 7px 10px; }
+    .foot-rule { margin-top: 48px; }
+  }
+
+  @media (max-width: 460px) {
+    .email__head { padding-right: 22px; }
+    .email__body { padding: 14px 14px; margin: 8px 0 20px; }
+    table.flow td.split table,
+    table.flow td.split table tbody,
+    table.flow td.split table tr { display: block; }
+    table.flow td.split table td { display: block; border-top: 0; }
+    table.flow td.split table td:first-child { border-top: 1px solid var(--ink); }
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Case study · Trial conversion</p>
+<h1>Free Trial <em>Conversion</em></h1>
+<p class="lede">Five emails for a fourteen-day trial. Each one is attached to what the user has actually done in the product, so the request to upgrade arrives with a reason behind it.</p>
+<p class="meta">
+  <span><b>Product</b> Rillwork</span>
+  <span><b>Industry</b> B2B SaaS</span>
+  <span><b>Focus</b> Trial strategy, behavioural triggers, upgrade copy</span>
+  <span><b>Deliverables</b> Journey map, five emails, segments, triggers, suppression</span>
+</p>
+
+<h2><span class="n">01.</span>The project</h2>
+<p>Rillwork is a workflow platform for growing teams. Every task has one owner, a status and a named blocker on anything stuck. The product earns its place the first time someone answers "where is that?" by looking rather than asking.</p>
+<p>The trial is fourteen days and needs no card. That removes the barrier at the start and leaves every decision to the end, which is where trial sequences usually go wrong. A user who has not yet seen the product work has nothing to decide about. A reminder that their trial is ending gives them a deadline without giving them a reason.</p>
+<p>The sequence starts from the other end: what has to happen in the fourteen days for the upgrade to be an obvious decision.</p>
+<p><strong>The central question</strong></p>
+<p>What needs to happen between someone starting a trial and deciding the product is worth paying for?</p>
+<p>My answer is one behaviour. A board where five tasks carry a status, with at least one blocker named. Below that line the board is a list. A list is what the reader already has.</p>
+
+<h2><span class="n">02.</span>The strategy</h2>
+<p><strong>One milestone and one deadline.</strong> Four of the five emails hang off the milestone. Two hang off the date, because a deadline is the one thing that genuinely is a date.</p>
+<p><strong>No reminder without a reason.</strong> Every email that asks for an upgrade first shows what the reader has built. Email 03 exists purely to make that connection before the deadline does any work.</p>
+<p><strong>Say what expiry means.</strong> The brief asks for accurate post-trial access and that is the right standard. A deadline email that guesses is worse than one that says less.</p>
+<p><strong>No manufactured pressure.</strong> The trial ends when it ends. No countdown, no discount that expires tonight, no language the product cannot back up.</p>
+
+<h2><span class="n">03.</span>The journey</h2>
+
+<table class="flow">
+  <caption>Trial flow · start to upgrade or expiry</caption>
+  <tr><td class="node" colspan="2">Trial started</td></tr>
+  <tr><td class="arrow" colspan="2">↓</td></tr>
+  <tr><td class="node" colspan="2">01 · Your trial has started · immediate</td></tr>
+  <tr><td class="arrow" colspan="2">↓</td></tr>
+  <tr><td class="decision" colspan="2">Board activated?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>No</b>02 · Getting the most · day 3</td>
+      <td><b>Yes</b>03 · Your team can see · day 7</td>
+    </tr></table>
+  </td></tr>
+  <tr><td class="arrow" colspan="2">↓</td></tr>
+  <tr><td class="decision" colspan="2">Upgraded?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Yes</b>Exit the track entirely</td>
+      <td><b>No</b>04 · Day 11 · 05 · Day 14</td>
+    </tr></table>
+  </td></tr>
+  <tr><td class="arrow" colspan="2">↓</td></tr>
+  <tr><td class="node" colspan="2">Upgrade, or trial expires</td></tr>
+</table>
+<p class="topper-note">The milestone changes which email the reader receives. The deadline only decides when the last two arrive.</p>
+
+<table>
+  <caption>Segment, trigger and exit at a glance</caption>
+  <tr><th>Email</th><th>Segment it serves</th><th>Trigger</th><th>Removed by</th></tr>
+  <tr><td>01 Your trial has started</td><td>Trial open, board empty</td><td>Trial start</td><td>Never</td></tr>
+  <tr><td>02 Are you getting the most out of your trial?</td><td>Not activated</td><td>Day 3, board not activated</td><td>Activation</td></tr>
+  <tr><td>03 Your team can see where things stand</td><td>Activated, not upgraded</td><td>Day 7, board activated</td><td>Upgrade</td></tr>
+  <tr><td>04 Before your Rillwork trial ends</td><td>Any unupgraded trial</td><td>Day 11</td><td>Upgrade</td></tr>
+  <tr><td>05 Your Rillwork trial ends today</td><td>Engaged and inactive, split inside the email</td><td>Day 14, 08:00 local</td><td>Trial ends or upgrade</td></tr>
+</table>
+<p><strong>Goal:</strong> turn a trial user into a paying customer, or let them leave cleanly on the last day.</p>
+
+<h2><span class="n">04.</span>The five emails, in full</h2>
+
+<details class="email" open>
+  <summary class="email__head">
+    <span class="email__num">01</span>
+    <span class="email__job">Trial start · Immediate</span>
+    <span class="email__subject">Start with one task</span>
+  </summary>
+  <p class="email__row">Preheader: One task with an owner and a status is enough to see how this works.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>Your Rillwork trial runs for 14 days and there's no card on the account. If it turns out not to be right for your team, you don't need to cancel anything.</p>
+    <p>Rillwork gives your team one place to see where work stands. Every task has an owner, a status and a clear explanation of what's holding it up.</p>
+    <p>Instead of asking someone where something stands, you can look it up.</p>
+    <p>Start with one task you're already chasing. Something someone asked about this week and nobody could give a clear answer on.</p>
+    <p><strong>[Add your first task]</strong></p>
+    <p>Give it an owner and set its status. If someone else needs to move it forward, mark it as waiting and name who's holding it.</p>
+    <p>That's enough to see how Rillwork works. You don't need to organise the entire team's workload today.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">02</span>
+    <span class="email__job">Trial · Day 3, not activated</span>
+    <span class="email__subject">A task needs more than a name</span>
+  </summary>
+  <p class="email__row">Preheader: Status is what turns a list of tasks into a picture of the week.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>You've had Rillwork for three days. There's a difference between having tasks on a board and being able to tell what's happening with them.</p>
+    <p>If you haven't added a task yet, start with one your team is already working on.</p>
+    <p>If you've added tasks but haven't assigned statuses, that's the next step.</p>
+    <p>Tasks can be working, waiting or blocked. Each status tells your team something different about the work and what needs to happen next.</p>
+    <p>A task marked as waiting should say who it's waiting on. A blocked task should explain what's holding it up.</p>
+    <p><strong>[Open my board]</strong></p>
+    <p>Try it with three tasks. Give each one an owner and the status that actually reflects its progress.</p>
+    <p>A board of tasks with no statuses is a list. A board with context tells you where the work stands without another round of messages.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">03</span>
+    <span class="email__job">Trial · Day 7, activated</span>
+    <span class="email__subject">Your team can see where things stand</span>
+  </summary>
+  <p class="email__row">Preheader: What a shared board changes, plus what happens when the trial ends.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>You've started putting real work into Rillwork.</p>
+    <p>That's where the product starts becoming useful beyond the person who created the tasks.</p>
+    <p>The people who used to ask where something was can now look. Tasks that are waiting or blocked show what's holding them up and who needs to move them forward.</p>
+    <p>Your team has a shared view of the work instead of relying on someone to keep everyone updated.</p>
+    <p>Your trial ends in seven days. A paid plan keeps that board available beyond day 14, with your existing tasks and statuses intact. <span class="placeholder">[Confirm actual post-trial behaviour.]</span></p>
+    <p><strong>[See the plans]</strong></p>
+    <p>If you haven't invited your teammates yet, start with the two people who most often ask for updates or hold up work.</p>
+    <p>The more of the team that uses the board, the less information has to travel through you.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">04</span>
+    <span class="email__job">Trial · Day 11, not upgraded</span>
+    <span class="email__subject">Before your Rillwork trial ends</span>
+  </summary>
+  <p class="email__row">Preheader: Three things teams weigh up in the last three days.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>Your Rillwork trial ends on <span class="placeholder">(trial_end_date)</span>, three days from today.</p>
+    <p>Before you decide whether to continue, here are three things worth considering.</p>
+    <p><strong>"We'll set it up properly later."</strong></p>
+    <p>You've already started. The tasks, owners and statuses on your board are the beginning of that setup. Continuing means building on what's there rather than starting the process again.</p>
+    <p><span class="placeholder">[Confirm what happens to existing data after expiry.]</span></p>
+    <p><strong>"The team won't use it."</strong></p>
+    <p>You don't need the entire team to adopt a new workflow overnight. Start with the two people who regularly coordinate work with you. Give them a reason to check the board instead of asking for updates.</p>
+    <p><span class="placeholder">[Confirm seats included per plan.]</span></p>
+    <p><strong>"It costs more than it saves."</strong></p>
+    <p>Rillwork costs <span class="placeholder">[confirmed price and billing period]</span>. The value is in the time your team spends chasing updates, finding out who's responsible and figuring out what's holding up a task.</p>
+    <p><span class="placeholder">[Insert a substantiated product benefit or customer evidence if available.]</span></p>
+    <p>If the board is making those conversations less necessary, it's worth considering what that saves your team over time.</p>
+    <p><strong>[Choose a plan]</strong></p>
+    <p>Your trial has three days left. Take a look at the plans before it ends.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">05</span>
+    <span class="email__job">Trial · Day 14, final day</span>
+    <span class="email__subject">Your Rillwork trial ends today</span>
+  </summary>
+  <p class="email__row">Preheader: Two paths: keep the board, or let the trial close on its own.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>Your Rillwork trial ends today at <span class="placeholder">[exact cutoff time in recipient's timezone]</span>.</p>
+    <p><span class="placeholder">[Confirmed explanation of what happens to the board, existing tasks, access and data after expiry.]</span></p>
+    <p><span class="placeholder">[Conditional: For engaged users]</span></p>
+    <p>You've spent the last two weeks building a board with real tasks, owners and statuses. If it's been useful, <strong>[Keep my board]</strong> keeps that work available beyond the trial.</p>
+    <p><span class="placeholder">[Conditional: For users who haven't meaningfully activated]</span></p>
+    <p>If you haven't had the chance to put Rillwork to use, that's okay. You don't need to make a decision just because the trial is ending.</p>
+    <p>There's no card on the account, so nothing will be charged automatically.</p>
+    <p>Thanks for giving Rillwork a try.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<h2><span class="n">05.</span>Decisions</h2>
+<h3>Built around a behaviour, not a calendar.</h3>
+<p>The trial offers 14 days. A sequence that divides those days into five equal slots assumes everyone moves at the same speed. The audience does not. Only the two deadline emails are date-driven, because a deadline is the one thing where the date is the message.</p>
+
+<h3>The activation line is a hypothesis.</h3>
+<p>Five tasks with a status and one named blocker is my reading of the moment the product proves itself. It is not a fact from the product team, so the first thing I would check is whether activation at that threshold actually separates the users who upgrade from the users who don't. If it doesn't, the sequence is aimed at the wrong moment and no subject line fixes that.</p>
+
+<h3>Earn the ask before the deadline does.</h3>
+<p>Email 03 is the only email whose job is persuasion. It arrives on day seven, once the reader has done the work, showing them what they have already built. By the time email 04 names a deadline the reader has a reason to care about it.</p>
+
+<h3>Say less rather than guess on expiry.</h3>
+<p>The brief asks for accurate post-trial access. That standard makes email 04's second paragraph the one piece of copy that cannot be drafted in advance, because a wrong answer there is a promise the product breaks on day 15.</p>
+
+<h3>No pressure the product can't support.</h3>
+<p>The trial ends when it ends. Email 05 says so once and then explains that nothing is charged, since there was never a card. A sequence that invents urgency trains readers to distrust the next deadline.</p>
+
+<h2><span class="n">06.</span>What I'd measure</h2>
+<p>The primary measure is the share of eligible trial users who upgrade to a paid plan. Everything else explains that number rather than replacing it.</p>
+<ul>
+  <li>Trial-to-paid conversion rate.</li>
+  <li>Activation rate during the trial, at the five-task line.</li>
+  <li>Feature adoption, meaning statuses and blockers, not just tasks.</li>
+  <li>Upgrade CTA click-through, per email and per segment.</li>
+  <li>Time to conversion, to see whether people decide early or on day 14.</li>
+  <li>Conversion rate by engagement segment.</li>
+  <li>Trials that expire without converting.</li>
+</ul>
+<p><strong>What I'd test first.</strong></p>
+<p>The brief's own note is the right place to start: product engagement is assumed to predict purchase intent. That assumption carries the whole sequence. Before any copy test, I would look at which actions separate the users who upgrade from the users who don't.</p>
+<p>After that, in this order: behaviour-based messaging against generic reminders, to justify the architecture rather than improve it. Value-led 03 against deadline-led 03. The day-11 email against day 9. And on 05, "Keep my board" against "Choose a plan", since one is framed as loss and the other as commitment.</p>
+<p><strong>What I would not test:</strong> open rate. It moves with the subject line and the reader's phone and says nothing about a purchase decision.</p>
+
+<h2><span class="n">07.</span>Final deliverables</h2>
+<ul>
+  <li>Customer journey and trial conversion flow.</li>
+  <li>Five complete emails with subject lines and preheaders.</li>
+  <li>Behavioural triggers for each email, with delays and ordering.</li>
+  <li>Audience segmentation and entry conditions.</li>
+  <li>Email timing recommendations, including quiet hours and send caps.</li>
+  <li>Suppression and exit conditions.</li>
+  <li>Measurement and optimisation recommendations.</li>
+  <li>A list of the product facts the sequence still needs.</li>
+</ul>
+<p><strong>The thinking behind the work</strong></p>
+<p>A trial sequence is not a reminder service. It either helps someone reach the moment the product proves itself or it spends a deadline on someone who was never shown one. This flow does the first thing and says so plainly when it can't.</p>
+
+<hr class="foot-rule" />
+<p class="sign"><b>Favour Robert</b>Lifecycle and email strategy · Lagos, Nigeria</p>
+
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rillwork Lead Capture &amp; Nurture · Favour Robert</title>
+<!--
+  Google Docs version of the Lead Capture & Nurture case.
+
+  How to use it: open this file in Chrome, select all, copy, and paste into a
+  blank Google Doc. Colours, headings, lists and tables carry over; the layout
+  is deliberately one column with no flex or grid so Docs can read it.
+  To share as a PDF instead, Print → Save as PDF.
+
+  Colours are the portfolio's own tokens: cream ground, near-black ink, one
+  orange accent used only for section numbers, rules and table heads.
+-->
+<style>
+  :root {
+    --cream:      #F3EEE3;
+    --cream-deep: #EAE2D2;
+    --ink:        #111111;
+    --orange:     #D9541E;
+    --muted:      #5A564F;
+    --line:       #D6CDBA;
+  }
+  html { background: var(--cream); }
+  body {
+    margin: 0 auto;
+    max-width: 760px;
+    padding: 72px 48px 96px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Inter Tight", Inter, system-ui, sans-serif; color: var(--ink); }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  h1 em { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; }
+  .kicker {
+    margin: 0 0 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background: var(--orange);
+  }
+  .lede { margin: 0; font-size: 19px; line-height: 1.55; color: #33302B; max-width: 56ch; }
+  .meta {
+    display: block;
+    margin: 26px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .meta span { margin-right: 28px; display: inline-block; margin-bottom: 6px; }
+  h2 {
+    margin: 56px 0 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  h2 .n { color: var(--orange); margin-right: 6px; }
+  h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 600; }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 18px; padding-left: 22px; }
+  li::marker { color: var(--orange); }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  .note {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    border-left: 2px solid var(--orange);
+    background: var(--cream-deep);
+    font-size: 15px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-size: 15px; }
+  caption {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 8px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--orange);
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 1px solid var(--line); }
+  ol.flow { margin: 0 0 22px; padding-left: 22px; }
+  ol.flow li { margin-bottom: 8px; }
+  .branch { color: var(--muted); }
+  .placeholder { color: var(--orange); }
+
+  /* Flow diagrams. Each one is a single-column table so Docs can paste it:
+     the node rows draw the trunk, the branch row splits into two cells, and
+     the border collapses so the arrows read as one connected tree. */
+  table.flow {
+    margin: 10px 0 18px;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+  }
+  table.flow tr > td:only-child { text-align: center; }
+  table.flow td {
+    border: 1px solid var(--ink);
+    padding: 7px 14px;
+    background: var(--cream);
+    vertical-align: middle;
+  }
+  table.flow td.node { font-weight: 500; }
+  table.flow td.decision {
+    background: var(--cream-deep);
+    font-style: italic;
+  }
+  table.flow td.arrow {
+    border: 0;
+    padding: 3px 0;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  table.flow td.split {
+    border: 0;
+    padding: 0;
+    text-align: center;
+  }
+  table.flow td.split table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+  }
+  table.flow td.split table td {
+    border: 1px solid var(--ink);
+    text-align: left;
+    background: var(--cream);
+  }
+  table.flow td.split table td b {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+  }
+  .topper-note { font-size: 13px; color: var(--muted); margin: -6px 0 20px; }
+
+  /* Raw email copy. Five full emails run about 4,000px, which buries the
+     decisions underneath and makes the page feel like an appendix. Each email
+     is a <details> row instead: the subject line is the index, the copy opens
+     beneath it, and the first one is open so the shape is obvious. No script,
+     so it still works wherever the file is opened. */
+  .email {
+    border-top: 1px solid var(--line);
+  }
+  .email:last-of-type { border-bottom: 1px solid var(--line); }
+  .email__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 14px 26px 14px 0;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+  }
+  .email__head::-webkit-details-marker { display: none; }
+  .email__head::after {
+    content: "+";
+    position: absolute;
+    right: 2px;
+    top: 12px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--orange);
+    font-weight: 400;
+  }
+  .email[open] .email__head::after { content: "\2013"; }
+  .email__num {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--orange);
+    font-weight: 600;
+  }
+  .email__job { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .email__subject { flex: 1 1 100%; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .email__row {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  /* The open copy sits on a deeper cream so it reads as a message lifted out
+     of the page rather than more of the document. The orange edge does the
+     rest of the work: it marks the start of the email and never appears
+     anywhere else in the body copy. */
+  .email__body {
+    margin: 10px 0 26px;
+    padding: 18px 20px;
+    background: var(--cream-deep);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+  }
+  .email__body p:last-child { margin-bottom: 0; }
+  .foot-rule { margin: 64px 0 20px; border: 0; border-top: 1px solid var(--line); }
+  .sign { font-size: 14px; color: var(--muted); }
+  .sign b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
+
+  /* ── Mobile ───────────────────────────────────────────────── */
+
+  /* Narrow screens: the fixed 48px gutters and the 420px flow minimum were
+     wider than a phone, so the page could slide sideways. Gutters shrink with
+     the viewport, the heading scales down and the flow tables and email panels
+     give up their minimums so they sit inside the column. */
+  @media (max-width: 640px) {
+    body {
+      padding: 40px 20px 64px;
+      max-width: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    h1 { font-size: 30px; }
+    .lede { font-size: 17px; }
+    h2 { margin-top: 40px; font-size: 20px; }
+    .meta span { display: block; margin-right: 0; }
+    table.flow { min-width: 0; width: 100%; }
+    table.flow td { padding: 7px 10px; }
+    table.flow td.split table td { padding: 7px 10px; }
+    .foot-rule { margin-top: 48px; }
+  }
+
+  @media (max-width: 460px) {
+    .email__head { padding-right: 22px; }
+    .email__body { padding: 14px 14px; margin: 8px 0 20px; }
+    table.flow td.split table,
+    table.flow td.split table tbody,
+    table.flow td.split table tr { display: block; }
+    table.flow td.split table td { display: block; border-top: 0; }
+    table.flow td.split table td:first-child { border-top: 1px solid var(--ink); }
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Case study · Lead capture</p>
+<h1>Rillwork <em>Lead Capture &amp; Nurture</em></h1>
+<p class="lede">A practical team audit as the first thing a Rillwork subscriber receives, then four emails that help them see why their work stalls before the product enters the conversation.</p>
+<p class="meta">
+  <span><b>Product</b> Rillwork</span>
+  <span><b>Industry</b> B2B SaaS</span>
+  <span><b>Focus</b> Lead magnet, nurture strategy, messaging</span>
+  <span><b>Deliverables</b> Audit concept, five-email sequence, segment and CTA logic</span>
+</p>
+
+<h2><span class="n">01.</span>The project</h2>
+<p>Rillwork is a workflow management platform for growing teams. It helps a team see what's being worked on, what's waiting and who is responsible for moving things forward.</p>
+<p>Knowing that tasks keep slipping does not make someone ready to try another platform. A team might know that ownership is unclear or that status meetings take too long without knowing why it keeps happening or what to change.</p>
+<p>The project starts before the product does. Instead of asking for a demo on the first touch, the journey gives the reader something to use on their own work, then builds to a product conversation.</p>
+<p><strong>The goal</strong></p>
+<ul>
+  <li>Attract teams who feel the operational problem, not just anyone who likes a free download.</li>
+  <li>Deliver the resource quickly and honestly.</li>
+  <li>Move from a recognised problem to an understanding of the cause.</li>
+  <li>Introduce the product once the reader can see what needs to change.</li>
+  <li>End with a trial invitation that asks for a real commitment, not a click.</li>
+</ul>
+
+<h2><span class="n">02.</span>The lead magnet: the Ops Audit</h2>
+<p>The Ops Audit is a one-page, nine-question resource built as a team exercise, not a product brochure.</p>
+<p>It asks teams to look at how work moves through their own operation: who owns a task, where it goes quiet, what waits on what and which meetings exist only to collect updates nobody can find.</p>
+<p><strong>Why a team audit</strong></p>
+<ul>
+  <li>It is useful whether or not the reader ever tries Rillwork.</li>
+  <li>It surfaces the operational problems Rillwork is designed to address without describing the product.</li>
+  <li>It gives the emails something real to build on: the questions the reader answered.</li>
+</ul>
+
+<h2><span class="n">03.</span>The sequence</h2>
+<p>Five emails, each with one job. The commitment asked for grows with the reader's understanding.</p>
+<table>
+  <caption>The five emails</caption>
+  <thead><tr><th>#</th><th>Job</th><th>What it does</th><th>Call to action</th></tr></thead>
+  <tbody>
+    <tr><td>01</td><td>Delivery</td><td>Delivers the Ops Audit, says what the next four emails will cover and gives one question to start with.</td><td>Download the audit</td></tr>
+    <tr><td>02</td><td>Problem awareness</td><td>Explores unclear ownership and work that gets stuck without anyone noticing.</td><td>Run the audit with your team</td></tr>
+    <tr><td>03</td><td>Education</td><td>Shows how visible ownership, task status and named blockers reduce the chasing and the status meeting.</td><td>Read the walkthrough</td></tr>
+    <tr><td>04</td><td>Product introduction</td><td>Explains Rillwork through three concrete elements: an owner, a status and a named blocker.</td><td>See how Rillwork works</td></tr>
+    <tr><td>05</td><td>Trial invitation</td><td>Invites the reader to bring existing work into Rillwork and see it run.</td><td>Start a trial</td></tr>
+  </tbody>
+</table>
+
+<table class="flow">
+  <tr><td colspan="2" class="node">Ops Audit requested</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="node">Email 1: delivery</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Audit completed?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Yes</b>Emails 2 to 5: build on the answers</td>
+      <td><b>No</b>Follow-up nudge, then the same sequence</td>
+    </tr></table>
+  </td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Trial started?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Yes</b>Exit into the onboarding flow</td>
+      <td><b>No</b>Email 5 lands, sequence ends</td>
+    </tr></table>
+  </td></tr>
+</table>
+<p><strong>Goal:</strong> move a reader from downloading a resource to bringing their own work into the product.</p>
+
+<h2><span class="n">04.</span>The five emails, in full</h2>
+
+<details class="email" open>
+  <summary class="email__head">
+    <span class="email__num">01</span>
+    <span class="email__job">Delivery · Day 0</span>
+    <span class="email__subject">Your Ops Audit is here</span>
+  </summary>
+  <p class="email__row">Preheader: It's one page. Question one takes about two minutes.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>The Ops Audit is attached and linked below.</p>
+    <p><strong>[Download the Ops Audit]</strong></p>
+    <p>It's one page and nine questions, meant to be filled in by a team. If you only have a few minutes today, question one stands on its own.</p>
+    <p><strong>What Rillwork is</strong></p>
+    <p>Rillwork organises how work moves through a growing team: what's assigned, what's waiting and who each item is waiting on. The audit is the list of questions we ask in the first hour with a new team, before we show anyone the product.</p>
+    <p><strong>What you'll get from us</strong></p>
+    <p>Four more emails over the next two weeks, then nothing unless you start a trial:</p>
+    <p><strong>Day 3.</strong> The two questions in the audit that teams answer wrong most often.</p>
+    <p><strong>Day 6.</strong> Why your team keeps needing a meeting to find out what already happened.</p>
+    <p><strong>Day 10.</strong> What Rillwork actually does and what it asks your team to fill in.</p>
+    <p><strong>Day 13.</strong> An invitation to start a trial whenever it makes sense.</p>
+    <p>Reply to any of these and it comes straight to me.</p>
+    <p><strong>One thing to do now</strong></p>
+    <p>Open the file and answer question one. It asks what you're waiting on right now and who from.</p>
+    <p>[Open the Ops Audit](link)</p>
+    <p>Write the answer down before you close the tab.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+    <p>P.S. If you'd rather look at the product than read the checklist, [start a trial here](link). No card needed.</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">02</span>
+    <span class="email__job">Problem awareness · Day 3</span>
+    <span class="email__subject">Who owns this task right now</span>
+  </summary>
+  <p class="email__row">Preheader: Read them against the thing your team has been waiting on since Monday.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>Most teams have a task that's been open for three weeks. People mention it in standup. Someone says they're across it. It moves when someone remembers it.</p>
+    <p>Ask who owns it and the room goes quiet.</p>
+    <p>That quiet is usually two questions going unanswered.</p>
+    <p><strong>Who owns this task right now?</strong></p>
+    <p>Being involved in a task and being responsible for moving it forward are different jobs and teams run them together.</p>
+    <p>Four people can be copied on the thread, in the channel and across the brief. All four are involved. None of them has to be the one who notices it hasn't moved since Tuesday.</p>
+    <p>So it doesn't move. Everyone assumed someone else had it and each of them had a reason to think so.</p>
+    <p><strong>What's holding this task up?</strong></p>
+    <p>When work stalls, it's usually waiting on a person. An approval, a decision, or a file from another team that hasn't arrived.</p>
+    <p>The cost is that waiting looks identical to working. A task sits in the same column and carries the same status whether it's being done or blocked.</p>
+    <p>So the person chasing it spends their week asking. The person it's waiting on doesn't know they're the blocker, because nobody told them the task had stopped.</p>
+    <p><strong>Try it on one task this week</strong></p>
+    <p>Take the thing your team has been waiting on longest. Ask both questions out loud in your next standup.</p>
+    <p>Who owns this, by name?</p>
+    <p>What is it waiting on, specifically?</p>
+    <p>If either answer takes more than ten seconds, that's the gap. A task without a named owner and a named blocker can sit indefinitely and everyone in it can be blameless.</p>
+    <p><strong>One thing to do</strong></p>
+    <p>Reply with the task you picked and what it turned out to be waiting on. I read these and the answers decide what I write about next.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+    <p>P.S. The full nine questions are still in [the Ops Audit](link).</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">03</span>
+    <span class="email__job">Problem escalation · Day 6</span>
+    <span class="email__subject">Thirty minutes of asking for updates</span>
+  </summary>
+  <p class="email__row">Preheader: The first thirty minutes are usually spent finding out where things stand.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>Monday, 9am. The weekly status meeting.</p>
+    <p>Someone shares a screen with a spreadsheet. Eleven people take turns saying what they've been working on. Two of them say they're waiting on something from someone else and everyone writes it down.</p>
+    <p>Forty-five minutes later, half the room knows more than they did at 9am. Then the meeting ends and nobody opens that spreadsheet again until next Monday.</p>
+    <p><strong>Why the meeting keeps happening</strong></p>
+    <p>Status meetings exist because finding out where work stands without one is slower. The information lives in a chat thread, an inbox and somebody's memory. Collecting it any other way costs more than putting the room in one place and asking.</p>
+    <p>The meeting itself is fine. The first thirty minutes are the cost: discovery of who's doing what, what moved, what's stuck and what needs a decision.</p>
+    <p><strong>Twelve tasks, one Wednesday</strong></p>
+    <p>Picture a team that opens the week with twelve outstanding tasks.</p>
+    <p>By Wednesday, four are finished. Three are waiting on an approval. Two are blocked by another team. Three haven't been touched.</p>
+    <p>If those twelve sat on one screen, the team would know what to do with their Wednesday before anyone said a word.</p>
+    <p>They don't, so the four finished ones live in a project tool, the three approvals live in an inbox, the two blocked ones live in another team's backlog and the three untouched ones live with nobody. The team books a meeting to find out what they could have read.</p>
+    <p><strong>What changes when it's visible</strong></p>
+    <p>Three things need to be visible, only three.</p>
+    <p><strong>A single owner.</strong> One name against each task, whoever actually has it.</p>
+    <p><strong>A status.</strong> Working, waiting, or blocked.</p>
+    <p><strong>A named blocker.</strong> For anything waiting, what it's waiting on and who it's waiting for.</p>
+    <p>With those three, the same Wednesday reads differently. Someone opens the list, reads the two blocked items out loud and the conversation starts there. The four finished tasks get no airtime. The three untouched ones get spotted on Tuesday instead of discussed on Monday.</p>
+    <p><strong>Try this before your next status meeting</strong></p>
+    <p>Ten minutes ahead of the meeting, put three columns on a shared sheet: task, owner, what it's waiting on.</p>
+    <p>List the twelve things you know are outstanding and fill in what you can. Leave blank where you don't know.</p>
+    <p>The blanks are the useful part. An empty owner cell is a task that will need a meeting to move. A blocked task with an empty blocker cell will keep being blocked.</p>
+    <p>Bring the sheet in and open with the blanks rather than the updates.</p>
+    <p><strong>One thing to do</strong></p>
+    <p>Reply and tell me how your team handles status today. A shared document, a standup, a tool, or the meeting itself.</p>
+    <p>I'm collecting these. The pattern across them decides what I write about next.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">04</span>
+    <span class="email__job">Product introduction · Day 10</span>
+    <span class="email__subject">What Rillwork actually helps your team see</span>
+  </summary>
+  <p class="email__row">Preheader: One place to see what's moving, what's waiting and who owns it.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>For the last week we've been describing a problem: work that's waiting on someone and nobody able to see it without asking.</p>
+    <p>On Monday it's a standup. On Wednesday it's a spreadsheet with four tabs. By Friday there are three people each holding a different version of what's going on.</p>
+    <p>Rillwork is the place those answers live.</p>
+    <p><strong>What it is</strong></p>
+    <p>Rillwork is a workflow platform for growing teams, built around the waiting. Every task has one owner, one status and one named blocker when it's stuck.</p>
+    <p>That's the whole model. A task is either being worked on, waiting on somebody, or blocked by something. The last two are the states most tools leave vague and they're the two this one is built around.</p>
+    <p><strong>How it works</strong></p>
+    <p>Add a task and give it an owner. One person's name against it.</p>
+    <p>Move it as work happens: working while someone is on it, waiting while it sits with an approver, blocked while another team holds it.</p>
+    <p>The moment you set it to waiting or blocked, Rillwork asks two things. What is it waiting for and who has it. You answer in a sentence and from then on the task carries its own reason for not moving.</p>
+    <p><strong>What changes for the team</strong></p>
+    <p>The Wednesday list reads itself. Four finished, three waiting on approval, two blocked, three untouched. Every one of those has a name next to it.</p>
+    <p>The first thirty minutes of the status meeting stop being an investigation into where things stand. The three untouched tasks surface on Tuesday. The person chasing an approval can see who has it without sending a message to find out.</p>
+    <p>The quieter change is that nobody has to be the person who knows. "Where is that?" stops being a question you have to send to someone.</p>
+    <p><strong>Where to look next</strong></p>
+    <p>[See how Rillwork works](link)</p>
+    <p>Two minutes, no signup.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<details class="email">
+  <summary class="email__head">
+    <span class="email__num">05</span>
+    <span class="email__job">Trial invitation · Day 13</span>
+    <span class="email__subject">Ready to stop chasing updates?</span>
+  </summary>
+  <p class="email__row">Preheader: Start with the work you're already chasing. It takes about ten minutes.</p>
+  <div class="email__body">
+    <p>Hi <span class="placeholder">(first_name)</span>,</p>
+    <p>Over the past two weeks we've looked at the same problem from a few angles.</p>
+    <p>A task with four people involved and no owner. Work sitting in someone's inbox waiting on an approval. A status meeting where the first thirty minutes go on finding out what happened last week.</p>
+    <p>All three are visibility problems and they're fixable in about ten minutes.</p>
+    <p><strong>The opportunity</strong></p>
+    <p>When every task has one owner, one status and a named blocker, three things happen at once.</p>
+    <p>Updates stop being a request. You look rather than ask.</p>
+    <p>Blockers get a name and a reason. A task that's stuck says what it's stuck on, so it can be unblocked by whoever can actually move it.</p>
+    <p>The meeting gets shorter, because the room knows where things stand before anyone sits down.</p>
+    <p><strong>The invitation</strong></p>
+    <p>Start a trial and put your own work in it. The twelve things your team is actually chasing this week.</p>
+    <p><strong>What the first ten minutes look like</strong></p>
+    <p>Add the tasks you're already tracking. Give each one an owner. Set a status.</p>
+    <p>The two you don't know what to do with are the interesting ones. Mark one waiting and one blocked then see what Rillwork asks you.</p>
+    <p>That's it. You'll have a list that tells you something by the end of it. Then you'll know whether this is worth more of your time.</p>
+    <p><strong>Where to start</strong></p>
+    <p>This is the last email in the series. If it isn't your problem, close this one and you won't hear from me again.</p>
+    <p>[Start a free trial](link)</p>
+    <p>Fourteen days. No card.</p>
+    <p>Sam<br>Founder, Rillwork</p>
+  </div>
+</details>
+
+<h2><span class="n">05.</span>Decisions</h2>
+<h3>Start with a problem the reader already recognises.</h3>
+<p>The audit focuses on everyday operational frustrations rather than introducing product features too early. That gives the resource value beyond the product itself.</p>
+
+<h3>Let the delivery email do its job.</h3>
+<p>The first email delivers what was asked for. It does not turn a resource download into a sales conversation.</p>
+
+<h3>Build understanding before introducing the product.</h3>
+<p>The sequence moves from naming workflow problems to explaining why they happen. Rillwork only enters once the reader has a clearer picture of what needs to change.</p>
+
+<h3>Make the product explanation concrete.</h3>
+<p>Rather than promising productivity in the abstract, the copy explains Rillwork through an owner, a status and a named blocker. Three things a reader can picture on their own board.</p>
+
+<h3>Increase the commitment gradually.</h3>
+<p>Calls to action follow the reader's understanding. First, download the resource. Then use it with the team, read the walkthrough, look at the product then finally consider a trial.</p>
+
+<h2><span class="n">06.</span>What I'd measure</h2>
+<p>The main question is whether the audit attracts teams who would benefit from Rillwork or just people who enjoy downloading checklists.</p>
+<ul>
+  <li>How many subscribers open the Ops Audit after receiving it?</li>
+  <li>Which emails earn replies or a real conversation?</li>
+  <li>How many readers click through to explore Rillwork?</li>
+  <li>How many eventually start a trial?</li>
+</ul>
+<p>I would also test the handoff from product introduction to trial invitation, to see whether the sequence gives readers enough before asking them to commit. The measure is a trial started, not an open or a click.</p>
+
+<h2><span class="n">07.</span>Final deliverables</h2>
+<ul>
+  <li>Lead magnet concept and the nine-question Ops Audit.</li>
+  <li>Five-email sequence, from delivery to trial invitation.</li>
+  <li>Journey map with completion and trial branches.</li>
+  <li>Messaging direction for each email.</li>
+  <li>CTA ladder from download to trial.</li>
+  <li>Measurement plan beyond downloads.</li>
+</ul>
+<p><strong>The thinking behind the work</strong></p>
+<p>A nurture sequence works when it earns the next step. This one starts by being useful to a team exactly where they are and asks for more only once the reader can see why the product exists.</p>
+
+<hr class="foot-rule" />
+<p class="sign"><b>Favour Robert</b>Lifecycle and email strategy · Lagos, Nigeria</p>
+
+</body>
+</html>

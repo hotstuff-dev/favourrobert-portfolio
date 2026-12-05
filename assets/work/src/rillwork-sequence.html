@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rillwork — lead capture sequence</title>
+<!--
+  Render source for the five Rillwork email figures. One page, five emails,
+  selected by hash (#e1 … #e5) so the renderer can shoot them one at a time.
+  Styles live in a block here because this file produces screenshots; the
+  shipped artefact is the PNG. Follows BRAND-SYSTEM.md: card on canvas,
+  pill CTA, one accent used twice (top rule + CTA), single column.
+-->
+<style>
+  :root { --canvas:#F1ECE1; --card:#FFFDF8; --ink:#1E1D1A; --text:#33312C;
+          --muted:#8B8578; --line:#E4DED0; --accent:#24503F; --tint:#F6F2E8; }
+  html, body { margin:0; padding:0; background:var(--canvas); overflow:hidden; }
+  body { font-family:Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+
+  .email { display:none; width:600px; margin:0 auto; background:var(--card);
+           border-radius:16px; overflow:hidden; }
+  .email:target { display:block; }
+  body:not(:has(.email:target)) #e1 { display:block; }
+
+  .rule { height:3px; background:var(--accent); font-size:0; line-height:0; }
+  .hd { padding:26px 40px 0; }
+  .kicker { font:600 11px/1.4 Helvetica,Arial,sans-serif; letter-spacing:.08em;
+            text-transform:uppercase; color:var(--muted); margin:22px 40px 0; }
+  h1 { font:700 29px/1.2 Helvetica,Arial,sans-serif; letter-spacing:-.02em;
+       color:var(--ink); margin:12px 40px 0; }
+  .deck { font:400 17px/1.5 Helvetica,Arial,sans-serif; color:#5C574D; margin:14px 40px 0; }
+  .b { padding:0 40px 40px; }
+  p { font:400 16px/1.7 Helvetica,Arial,sans-serif; color:var(--text); margin:16px 0 0; }
+  p:first-child { margin-top:0; }
+  h2 { font:700 17px/1.4 Helvetica,Arial,sans-serif; color:var(--ink); margin:30px 0 0; }
+  h2 + p { margin-top:8px; }
+  strong { font-weight:700; color:var(--ink); }
+  a { color:var(--ink); }
+
+  .btn { margin:26px 0 0; }
+  .btn a { display:inline-block; padding:15px 30px; border-radius:999px;
+           background:var(--accent); color:#FFFDF8; font:600 15px/1 Helvetica,Arial,sans-serif;
+           text-decoration:none; }
+  .under { margin:12px 0 0; font-size:14px; color:var(--muted); }
+
+  .note { margin:30px 0 0; padding:20px 22px; background:var(--tint);
+          border-left:2px solid var(--line); border-radius:0 8px 8px 0; }
+  .note p { margin:8px 0 0; } .note p:first-child { margin-top:0; }
+  .note .label { font:600 11px/1.4 Helvetica,Arial,sans-serif; letter-spacing:.08em;
+                 text-transform:uppercase; color:var(--muted); }
+
+  table.rows { width:100%; border-collapse:collapse; margin-top:16px; }
+  table.rows td { vertical-align:top; padding:0 0 10px; font-size:15px; line-height:1.5; }
+  table.rows td.d { width:58px; font-size:13px; font-weight:600; color:var(--muted); }
+  table.rows tr:last-child td { padding-bottom:0; }
+
+  .sig { margin:34px 0 0; }
+  .sig .n { font:600 15px/1.4 Helvetica,Arial,sans-serif; color:var(--ink); }
+  .sig .t { font:400 13px/1.5 Helvetica,Arial,sans-serif; color:var(--muted); margin-top:2px; }
+  .foot { margin:30px 0 0; padding-top:16px; border-top:1px solid var(--line);
+          font:400 12px/1.6 Helvetica,Arial,sans-serif; color:var(--muted); }
+
+  /* Emails are shot at their full height: nothing is cropped, so the slide
+     runs the whole length of the email and the page scrolls past it. */
+</style>
+</head>
+<body>
+
+<!-- ============ EMAIL 1 · delivery ============ -->
+<table class="email" id="e1" cellpadding="0" cellspacing="0" border="0"><tr><td>
+  <div class="rule"></div>
+  <div class="hd"><span style="font:600 17px/1 Helvetica,Arial,sans-serif; color:#1E1D1A;">Rillwork</span></div>
+  <div class="kicker">Day 0 · The Ops Audit</div>
+  <h1>Your Ops Audit is here.</h1>
+  <div class="b" style="padding-top:20px">
+    <p>Hi there,</p>
+    <p>The Ops Audit is attached and linked below.</p>
+    <div class="btn"><a href="#">Download the Ops Audit</a></div>
+    <p>It's one page and nine questions, meant to be filled in by a team. If you only have a few minutes today, question one stands on its own.</p>
+
+    <h2>What Rillwork is</h2>
+    <p>Rillwork organises how work moves through a growing team: what's assigned, what's waiting and who each item is waiting on. The audit is the list of questions we ask in the first hour with a new team, before we show anyone the product.</p>
+
+    <h2>What you'll get from us</h2>
+    <p>Four more emails over the next two weeks, then nothing unless you start a trial:</p>
+    <table class="rows" cellpadding="0" cellspacing="0" border="0">
+      <tr><td class="d">Day 3</td><td>The two questions in the audit that teams answer wrong most often.</td></tr>
+      <tr><td class="d">Day 6</td><td>Why your team keeps needing a meeting to find out what already happened.</td></tr>
+      <tr><td class="d">Day 10</td><td>What Rillwork actually does, and what it asks your team to fill in.</td></tr>
+      <tr><td class="d">Day 13</td><td>An invitation to start a trial whenever it makes sense.</td></tr>
+    </table>
+    <p>Reply to any of these and it comes straight to me.</p>
+
+    <div class="note">
+      <p class="label">One thing to do now</p>
+      <p>Open the file and answer question one. It asks what you're waiting on right now, and who from.</p>
+      <p>Write the answer down before you close the tab.</p>
+    </div>
+
+    <div class="sig">
+      <div class="n">Sam</div>
+      <div class="t">Founder, Rillwork</div>
+    </div>
+    <p style="margin-top:20px">P.S. If you'd rather look at the product than read the checklist, <a href="#">start a trial here</a>. No card needed.</p>
+    <div class="foot">Rillwork · You're receiving this because you downloaded the Ops Audit.<br /><a href="#" style="color:#8B8578">Unsubscribe</a></div>
+  </div>
+</td></tr></table>
+
+<!-- ============ EMAIL 2 · problem awareness ============ -->
+<table class="email" id="e2" cellpadding="0" cellspacing="0" border="0"><tr><td>
+  <div class="rule"></div>
+  <div class="hd"><span style="font:600 17px/1 Helvetica,Arial,sans-serif; color:#1E1D1A;">Rillwork</span></div>
+  <div class="kicker">Day 3 · Problem awareness</div>
+  <h1>The task that moves when someone remembers it</h1>
+  <div class="b" style="padding-top:20px">
+    <p>Hi there,</p>
+    <p>Most teams have a task that's been open for three weeks. People mention it in standup. Someone says they're across it. It moves when someone remembers it.</p>
+    <p>Ask who owns it and the room goes quiet.</p>
+    <p>That quiet is usually two questions going unanswered.</p>
+
+    <h2>Who owns this task right now?</h2>
+    <p>Being involved in a task and being responsible for moving it forward are different jobs, and teams run them together.</p>
+    <p>Four people can be copied on the thread, in the channel and across the brief. All four are involved. None of them has to be the one who notices it hasn't moved since Tuesday.</p>
+    <p>So it doesn't move. Everyone assumed someone else had it, and each of them had a reason to think so.</p>
+
+    <h2>What's holding this task up?</h2>
+    <p>When work stalls, it's usually waiting on a person. An approval, a decision, or a file from another team that hasn't arrived.</p>
+    <p>The cost is that waiting looks identical to working. A task sits in the same column and carries the same status whether it's being done or blocked.</p>
+
+    <h2>Try it on one task this week</h2>
+    <p>Take the thing your team has been waiting on longest. Ask both questions out loud in your next standup. Who owns this, by name? What is it waiting on, specifically?</p>
+    <p>If either answer takes more than ten seconds, that's the gap.</p>
+
+    <div class="note">
+      <p class="label">One thing to do</p>
+      <p>Reply with the task you picked and what it turned out to be waiting on. I read these and the answers decide what I write about next.</p>
+    </div>
+
+    <div class="sig">
+      <div class="n">Sam</div>
+      <div class="t">Founder, Rillwork</div>
+    </div>
+    <div class="foot">Rillwork · You're receiving this because you downloaded the Ops Audit.<br /><a href="#" style="color:#8B8578">Unsubscribe</a></div>
+  </div>
+</td></tr></table>
+
+<!-- ============ EMAIL 3 · escalation ============ -->
+<table class="email" id="e3" cellpadding="0" cellspacing="0" border="0"><tr><td>
+  <div class="rule"></div>
+  <div class="hd"><span style="font:600 17px/1 Helvetica,Arial,sans-serif; color:#1E1D1A;">Rillwork</span></div>
+  <div class="kicker">Day 6 · What stalls work</div>
+  <h1>The meeting your team shouldn't need to have</h1>
+  <div class="b" style="padding-top:20px">
+    <p>Hi there,</p>
+    <p>Monday, 9am. The weekly status meeting.</p>
+    <p>Someone shares a screen with a spreadsheet. Eleven people take turns saying what they've been working on. Two of them say they're waiting on something from someone else, and everyone writes it down.</p>
+    <p>Forty-five minutes later, half the room knows more than they did at 9am. Then the meeting ends and nobody opens that spreadsheet again until next Monday.</p>
+
+    <h2>Why the meeting keeps happening</h2>
+    <p>Status meetings exist because finding out where work stands without one is slower. The information lives in a chat thread, an inbox and somebody's memory. Collecting it any other way costs more than putting the room in one place and asking.</p>
+    <p>The meeting itself is fine. The first thirty minutes are the cost.</p>
+
+    <h2>Twelve tasks, one Wednesday</h2>
+    <p>Picture a team that opens the week with twelve outstanding tasks. By Wednesday, four are finished. Three are waiting on an approval. Two are blocked by another team. Three haven't been touched.</p>
+    <p>If those twelve sat on one screen, the team would know what to do with their Wednesday before anyone said a word.</p>
+    <p>They don't, so the four finished ones live in a project tool, the three approvals live in an inbox, the two blocked ones live in another team's backlog and the three untouched ones live with nobody. The team books a meeting to find out what they could have read.</p>
+
+    <h2>What changes when it's visible</h2>
+    <p>Three things need to be visible, and only three. One owner against each task, whoever actually has it. A status: working, waiting or blocked. A named blocker for anything waiting.</p>
+    <p>With those three, the same Wednesday reads differently. Someone opens the list, reads the two blocked items out loud and the conversation starts there.</p>
+
+    <div class="note">
+      <p class="label">Ten minutes before your next status meeting</p>
+      <p>Put three columns on a shared sheet: task, owner, what it's waiting on. Fill in what you can and leave blank where you don't know.</p>
+      <p>The blanks are the useful part.</p>
+    </div>
+
+    <div class="sig">
+      <div class="n">Sam</div>
+      <div class="t">Founder, Rillwork</div>
+    </div>
+    <div class="foot">Rillwork · You're receiving this because you downloaded the Ops Audit.<br /><a href="#" style="color:#8B8578">Unsubscribe</a></div>
+  </div>
+</td></tr></table>
+
+<!-- ============ EMAIL 4 · product introduction ============ -->
+<table class="email" id="e4" cellpadding="0" cellspacing="0" border="0"><tr><td>
+  <div class="rule"></div>
+  <div class="hd"><span style="font:600 17px/1 Helvetica,Arial,sans-serif; color:#1E1D1A;">Rillwork</span></div>
+  <div class="kicker">Day 10 · What Rillwork is</div>
+  <h1>What Rillwork actually helps your team see</h1>
+  <div class="b" style="padding-top:20px">
+    <p>Hi there,</p>
+    <p>For the last week we've been describing a problem: work that's waiting on someone, and nobody able to see it without asking.</p>
+    <p>On Monday it's a standup. On Wednesday it's a spreadsheet with four tabs. By Friday there are three people each holding a different version of what's going on.</p>
+    <p>Rillwork is the place those answers live.</p>
+
+    <h2>The whole model</h2>
+    <p>Rillwork is a workflow platform for growing teams, built around the waiting. Every task has one owner, one status and, when it's stuck, one named blocker.</p>
+    <p>A task is either being worked on, waiting on somebody, or blocked by something. The last two are the states most tools leave vague, and they're the two this one is built around.</p>
+
+    <h2>How it works</h2>
+    <p>Add a task and give it an owner. One person's name against it.</p>
+    <p>Move it as work happens: working while someone is on it, waiting while it sits with an approver, blocked while another team holds it. The moment you set it to waiting or blocked, Rillwork asks what it's waiting for and who has it.</p>
+
+    <h2>What changes for the team</h2>
+    <p>The Wednesday list reads itself. Four finished, three waiting on approval, two blocked, three untouched. Every one of those has a name next to it.</p>
+    <p>The quieter change is that nobody has to be the person who knows.</p>
+
+    <div class="btn"><a href="#">See how Rillwork works</a></div>
+    <p class="under">Two minutes, no signup.</p>
+
+    <div class="sig">
+      <div class="n">Sam</div>
+      <div class="t">Founder, Rillwork</div>
+    </div>
+    <div class="foot">Rillwork · You're receiving this because you downloaded the Ops Audit.<br /><a href="#" style="color:#8B8578">Unsubscribe</a></div>
+  </div>
+</td></tr></table>
+
+<!-- ============ EMAIL 5 · trial invitation ============ -->
+<table class="email" id="e5" cellpadding="0" cellspacing="0" border="0"><tr><td>
+  <div class="rule"></div>
+  <div class="hd"><span style="font:600 17px/1 Helvetica,Arial,sans-serif; color:#1E1D1A;">Rillwork</span></div>
+  <div class="kicker">Day 13 · The invitation</div>
+  <h1>Ready to stop chasing updates?</h1>
+  <div class="b" style="padding-top:20px">
+    <p>Hi there,</p>
+    <p>Over the past two weeks we've looked at the same problem from a few angles.</p>
+    <p>A task with four people involved and no owner. Work sitting in someone's inbox waiting on an approval. A status meeting where the first thirty minutes go on finding out what happened last week.</p>
+    <p>All three are visibility problems, and they're fixable in about ten minutes.</p>
+
+    <h2>When every task has a name against it</h2>
+    <p>Updates stop being a request. You look rather than ask.</p>
+    <p>Blockers get a name and a reason. A task that's stuck says what it's stuck on, so it can be unblocked by whoever can actually move it.</p>
+    <p>The meeting gets shorter, because the room knows where things stand before anyone sits down.</p>
+
+    <h2>The first ten minutes</h2>
+    <p>Add the tasks you're already tracking. Give each one an owner. Set a status.</p>
+    <p>The two you don't know what to do with are the interesting ones. Mark one waiting and one blocked, and see what Rillwork asks you.</p>
+    <p>That's it. You'll have a list that tells you something by the end of it. Then you'll know whether this is worth more of your time.</p>
+
+    <div class="btn"><a href="#">Start a free trial</a></div>
+    <p class="under">Fourteen days. No card.</p>
+    <p style="margin-top:22px">This is the last email in the series. If it isn't your problem, close this one and you won't hear from me again.</p>
+
+    <div class="sig">
+      <div class="n">Sam</div>
+      <div class="t">Founder, Rillwork</div>
+    </div>
+    <div class="foot">Rillwork · You're receiving this because you downloaded the Ops Audit.<br /><a href="#" style="color:#8B8578">Unsubscribe</a></div>
+  </div>
+</td></tr></table>
+
+</body>
+</html>

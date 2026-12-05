@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rillwork Lifecycle Strategy · Favour Robert</title>
+<!--
+  Google Docs version of the Lifecycle Strategy case.
+
+  How to use it: open this file in Chrome, select all, copy, and paste into a
+  blank Google Doc. Colours, headings, lists and tables carry over; the layout
+  is deliberately one column with no flex or grid so Docs can read it.
+  To share as a PDF instead, Print → Save as PDF.
+
+  Colours are the portfolio's own tokens: cream ground, near-black ink, one
+  orange accent used only for section numbers, rules and table heads.
+-->
+<style>
+  :root {
+    --cream:      #F3EEE3;
+    --cream-deep: #EAE2D2;
+    --ink:        #111111;
+    --orange:     #D9541E;
+    --muted:      #5A564F;
+    --line:       #D6CDBA;
+  }
+  html { background: var(--cream); }
+  body {
+    margin: 0 auto;
+    max-width: 760px;
+    padding: 72px 48px 96px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Inter Tight", Inter, system-ui, sans-serif; color: var(--ink); }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  h1 em { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; }
+  .kicker {
+    margin: 0 0 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background: var(--orange);
+  }
+  .lede { margin: 0; font-size: 19px; line-height: 1.55; color: #33302B; max-width: 56ch; }
+  .meta {
+    display: block;
+    margin: 26px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .meta span { margin-right: 28px; display: inline-block; margin-bottom: 6px; }
+  h2 {
+    margin: 56px 0 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  h2 .n { color: var(--orange); margin-right: 6px; }
+  h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 600; }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 18px; padding-left: 22px; }
+  li::marker { color: var(--orange); }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  .note {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    border-left: 2px solid var(--orange);
+    background: var(--cream-deep);
+    font-size: 15px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-size: 15px; }
+  caption {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 8px;
+  }
+  th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--orange);
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 1px solid var(--line); }
+  ol.flow { margin: 0 0 22px; padding-left: 22px; }
+  ol.flow li { margin-bottom: 8px; }
+  .branch { color: var(--muted); }
+
+  /* Flow diagrams. Each one is a single-column table so Docs can paste it:
+     the node rows draw the trunk, the branch row splits into two cells, and
+     the border collapses so the arrows read as one connected tree. */
+  table.flow {
+    margin: 10px 0 18px;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    font-size: 14px;
+  }
+  table.flow tr > td:only-child { text-align: center; }
+  table.flow td {
+    border: 1px solid var(--ink);
+    padding: 7px 14px;
+    background: var(--cream);
+    vertical-align: middle;
+  }
+  table.flow td.node { font-weight: 500; }
+  table.flow td.decision {
+    background: var(--cream-deep);
+    font-style: italic;
+  }
+  table.flow td.arrow {
+    border: 0;
+    padding: 3px 0;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  table.flow td.split {
+    border: 0;
+    padding: 0;
+    text-align: center;
+  }
+  table.flow td.split table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+  }
+  table.flow td.split table td {
+    border: 1px solid var(--ink);
+    text-align: left;
+    background: var(--cream);
+  }
+  table.flow td.split table td b {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+  }
+  .topper-note { font-size: 13px; color: var(--muted); margin: -6px 0 20px; }
+  .foot-rule { margin: 64px 0 20px; border: 0; border-top: 1px solid var(--line); }
+  .sign { font-size: 14px; color: var(--muted); }
+  .sign b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
+
+  /* ── Mobile ───────────────────────────────────────────────── */
+
+  /* Narrow screens: the fixed 48px gutters and the 420px flow minimum were
+     wider than a phone, so the page could slide sideways. Gutters shrink with
+     the viewport, the heading scales down and the flow tables and email panels
+     give up their minimums so they sit inside the column. */
+  @media (max-width: 640px) {
+    body {
+      padding: 40px 20px 64px;
+      max-width: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    h1 { font-size: 30px; }
+    .lede { font-size: 17px; }
+    h2 { margin-top: 40px; font-size: 20px; }
+    .meta span { display: block; margin-right: 0; }
+    table.flow { min-width: 0; width: 100%; }
+    table.flow td { padding: 7px 10px; }
+    table.flow td.split table td { padding: 7px 10px; }
+    .foot-rule { margin-top: 48px; }
+  }
+
+  @media (max-width: 460px) {
+    .email__head { padding-right: 22px; }
+    .email__body { padding: 14px 14px; margin: 8px 0 20px; }
+    table.flow td.split table,
+    table.flow td.split table tbody,
+    table.flow td.split table tr { display: block; }
+    table.flow td.split table td { display: block; border-top: 0; }
+    table.flow td.split table td:first-child { border-top: 1px solid var(--ink); }
+  }
+</style>
+</head>
+<body>
+
+<p class="kicker">Case study · Lifecycle strategy</p>
+<h1>Rillwork <em>Lifecycle Strategy</em></h1>
+<p class="lede">A lifecycle email framework for turning new users into active, paying and retained customers, built stage by stage rather than as a calendar of sends.</p>
+<p class="meta">
+  <span><b>Product</b> Rillwork</span>
+  <span><b>Industry</b> B2B SaaS</span>
+  <span><b>Focus</b> Lifecycle strategy, segmentation, automation</span>
+  <span><b>Deliverables</b> Journey map, segmentation, automation, measurement</span>
+</p>
+
+<h2><span class="n">01.</span>The project</h2>
+<p>Rillwork is a workflow management platform that helps growing businesses organise processes, coordinate teams and manage recurring work.</p>
+<p>The challenge for a product like this is not simply getting users to sign up. It is helping them experience the product's value, convert into paying customers and continue using it.</p>
+<p>This project develops a lifecycle email strategy to support those transitions.</p>
+<p><strong>The focus</strong></p>
+<ul>
+  <li>Improve onboarding and activation.</li>
+  <li>Guide trial users towards paid conversion.</li>
+  <li>Encourage consistent product adoption.</li>
+  <li>Identify disengagement and reduce avoidable churn.</li>
+  <li>Build a connected email automation system.</li>
+</ul>
+
+<h2><span class="n">02.</span>Understanding the customer journey</h2>
+<p>Before deciding what emails to send, the customer journey needs to be understood.</p>
+<p>A user who has just registered has different needs from someone evaluating a paid subscription or an existing customer who has stopped using the product.</p>
+<p><strong>The proposed lifecycle</strong></p>
+<ol class="flow">
+  <li>Signup</li>
+  <li>Onboarding</li>
+  <li>Activation</li>
+  <li>Trial evaluation</li>
+  <li>Paid customer</li>
+  <li>Adoption and retention</li>
+  <li>Re-engagement</li>
+</ol>
+<p>Each stage has a different communication objective. Users can also move between stages based on their actions, rather than simply progressing through a fixed calendar sequence.</p>
+
+<h2><span class="n">03.</span>The questions behind the strategy</h2>
+<p>I used eight questions to evaluate what an effective lifecycle programme needs to account for.</p>
+<table>
+  <caption>Assessment questions</caption>
+  <thead><tr><th>Assessment question</th><th>What it helps establish</th></tr></thead>
+  <tbody>
+    <tr><td>What triggers each email flow?</td><td>Whether communication starts at the right moment.</td></tr>
+    <tr><td>Who should receive each email?</td><td>Audience eligibility and exclusions.</td></tr>
+    <tr><td>Does behaviour change the communication?</td><td>Whether segmentation is meaningful.</td></tr>
+    <tr><td>Is timing based on user activity?</td><td>Whether messages arrive when they are useful.</td></tr>
+    <tr><td>Does each email address the user's current need?</td><td>Message relevance.</td></tr>
+    <tr><td>Is there one clear action?</td><td>CTA clarity.</td></tr>
+    <tr><td>When should an automation stop?</td><td>Exit and suppression rules.</td></tr>
+    <tr><td>How is success measured?</td><td>Connection between email and business outcomes.</td></tr>
+  </tbody>
+</table>
+<p><strong>A few important questions</strong></p>
+<p><strong>What does activation mean?</strong> The point at which a user experiences the product's core value, not simply when they create an account.</p>
+<p><strong>Why isn't signup enough to measure onboarding success?</strong> Because registration shows interest. It does not prove that someone understands or has successfully used the product.</p>
+<p><strong>Should every trial user receive the same emails?</strong> No. An engaged user needs different communication from someone who has not completed setup.</p>
+<p><strong>What is a suppression rule?</strong> A condition that prevents someone from receiving an email that is no longer relevant. For example, a user who has upgraded should stop receiving trial conversion emails.</p>
+<p><strong>What's the difference between retention and win-back?</strong> Retention supports existing customers who are still using the product. Win-back targets users who have disengaged or cancelled.</p>
+
+<h2><span class="n">04.</span>Lifecycle assessment</h2>
+<p>The strategy considers five core automation areas.</p>
+<table>
+  <caption>Automation areas and priorities</caption>
+  <thead><tr><th>Flow</th><th>What needs to work</th><th>Priority</th></tr></thead>
+  <tbody>
+    <tr><td>Welcome and onboarding</td><td>Setup guidance and progress-based reminders.</td><td>High</td></tr>
+    <tr><td>Trial conversion</td><td>Different paths for engaged and unactivated users.</td><td>High</td></tr>
+    <tr><td>Customer retention</td><td>Relevant communication based on product adoption.</td><td>High</td></tr>
+    <tr><td>Win-back</td><td>Separate paths for inactive and cancelled users.</td><td>High</td></tr>
+    <tr><td>Lifecycle measurement</td><td>Tracking movement between customer stages.</td><td>High</td></tr>
+  </tbody>
+</table>
+<p>The assessment focuses on the logic each flow needs, rather than assuming that adding more emails will improve performance.</p>
+
+<h2><span class="n">05.</span>Key findings</h2>
+<p class="note"><b>Note.</b> These are proposed opportunities for the lifecycle system, not measured performance from an existing account.</p>
+<table>
+  <caption>Opportunities and recommended fixes</caption>
+  <thead><tr><th>Finding</th><th>Problem</th><th>Why it matters</th><th>Recommended fix</th></tr></thead>
+  <tbody>
+    <tr><td>Onboarding needs to respond to progress</td><td>A user who has completed setup should not keep receiving setup reminders.</td><td>Repeated instructions create unnecessary email volume.</td><td>Use setup events to determine who continues receiving onboarding support.</td></tr>
+    <tr><td>Activation needs its own objective</td><td>Completing registration does not mean a user has experienced the product's value.</td><td>Users can finish onboarding without becoming meaningfully engaged.</td><td>Define an activation event and build communication around reaching it.</td></tr>
+    <tr><td>Trial users need different journeys</td><td>A user actively exploring the product and someone who has barely started should not follow identical paths.</td><td>Generic trial reminders can arrive before users understand the value.</td><td>Branch trial communication according to setup completion and product engagement.</td></tr>
+    <tr><td>Retention and win-back need separate rules</td><td>Active customers and inactive customers have different needs.</td><td>An irrelevant upsell or win-back message can undermine customer trust.</td><td>Separate lifecycle states and introduce clear suppression conditions.</td></tr>
+    <tr><td>Email performance needs business context</td><td>Opens and clicks do not show whether users activate, subscribe or stay.</td><td>Optimisation can focus on engagement while missing the actual business objective.</td><td>Connect email reporting to product activity and subscription data.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">06.</span>Segmentation strategy</h2>
+<p>The proposed segmentation framework uses customer behaviour and subscription status.</p>
+<table>
+  <caption>Proposed audience segments</caption>
+  <thead><tr><th>Segment</th><th>Definition</th><th>Communication focus</th></tr></thead>
+  <tbody>
+    <tr><td>New users</td><td>Registered, setup incomplete.</td><td>Getting started.</td></tr>
+    <tr><td>Setup incomplete</td><td>Started setup, not completed.</td><td>Removing friction.</td></tr>
+    <tr><td>Unactivated trial</td><td>Trial user who has not reached activation.</td><td>First product value.</td></tr>
+    <tr><td>Activated trial</td><td>Trial user who has reached activation.</td><td>Product adoption and conversion.</td></tr>
+    <tr><td>Active subscribers</td><td>Paying users with meaningful activity.</td><td>Adoption and education.</td></tr>
+    <tr><td>At-risk subscribers</td><td>Paying users with declining activity.</td><td>Re-engagement and support.</td></tr>
+    <tr><td>Cancelled subscribers</td><td>Users who have ended their subscription.</td><td>Feedback and win-back.</td></tr>
+  </tbody>
+</table>
+<p>Segment membership should update as product activity and billing status change. The exact activation and inactivity thresholds need to be validated against real product data.</p>
+
+<h2><span class="n">07.</span>Automation architecture</h2>
+<p>The automation system is organised around five connected flows.</p>
+
+<h3>Flow 1. Welcome and onboarding</h3>
+<p><em>Trigger:</em> account registration.</p>
+<table class="flow">
+  <tr><td colspan="2" class="node">Account created</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="node">Welcome email</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Setup completed?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>No</b>Setup guidance, then progress check</td>
+      <td><b>Yes</b>Activation journey</td>
+    </tr></table>
+  </td></tr>
+</table>
+<p><strong>Goal:</strong> move users from registration to completed setup.</p>
+
+<h3>Flow 2. Activation</h3>
+<p><em>Trigger:</em> initial setup completed.</p>
+<table class="flow">
+  <tr><td colspan="2" class="node">Setup completed</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Activation achieved?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>No</b>Guidance and support, then recheck activation</td>
+      <td><b>Yes</b>Trial engagement journey</td>
+    </tr></table>
+  </td></tr>
+</table>
+<p><strong>Goal:</strong> help users experience the product's core value.</p>
+
+<h3>Flow 3. Trial conversion</h3>
+<p><em>Trigger:</em> trial begins.</p>
+<table class="flow">
+  <tr><td colspan="2" class="node">Trial begins</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Assess product engagement</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Engaged trial user</b>Value reinforcement</td>
+      <td><b>Not activated trial user</b>Setup and activation help</td>
+    </tr></table>
+  </td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="node">Trial ending</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Subscribed?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Yes</b>Exit the trial flow</td>
+      <td><b>No</b>Follow-up or expiry path</td>
+    </tr></table>
+  </td></tr>
+</table>
+<p><strong>Goal:</strong> help users understand the value of a paid subscription.</p>
+
+<h3>Flow 4. Customer retention</h3>
+<p><em>Trigger:</em> subscription begins.</p>
+<table class="flow">
+  <tr><td colspan="2" class="node">Subscription begins</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="node">Product adoption</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Activity healthy?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Yes</b>Education and value reinforcement</td>
+      <td><b>No</b>At-risk journey, then re-engagement</td>
+    </tr></table>
+  </td></tr>
+</table>
+<p><strong>Goal:</strong> encourage ongoing product adoption and identify declining engagement.</p>
+
+<h3>Flow 5. Win-back</h3>
+<p><em>Trigger:</em> defined inactivity or cancellation event.</p>
+<table class="flow">
+  <tr><td colspan="2" class="node">Disengagement identified</td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Subscription status?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Active</b>Usage support</td>
+      <td><b>Cancelled</b>Win-back</td>
+    </tr></table>
+  </td></tr>
+  <tr><td class="arrow">↓</td></tr>
+  <tr><td colspan="2" class="decision">Activity resumes?</td></tr>
+  <tr><td class="split" colspan="2">
+    <table><tr>
+      <td><b>Yes</b>Exit the win-back flow</td>
+      <td><b>No</b>Final follow-up</td>
+    </tr></table>
+  </td></tr>
+</table>
+<p><strong>Goal:</strong> encourage an appropriate return without sending irrelevant messages.</p>
+
+<h2><span class="n">08.</span>Implementation priorities</h2>
+<table>
+  <caption>Implementation sequence</caption>
+  <thead><tr><th>Priority</th><th>Work required</th></tr></thead>
+  <tbody>
+    <tr><td>01</td><td>Define lifecycle stages and required tracking events.</td></tr>
+    <tr><td>02</td><td>Build welcome, onboarding and activation.</td></tr>
+    <tr><td>03</td><td>Build behaviour-based trial conversion.</td></tr>
+    <tr><td>04</td><td>Introduce retention and win-back.</td></tr>
+    <tr><td>05</td><td>Connect reporting and begin optimisation.</td></tr>
+  </tbody>
+</table>
+<p>The order matters. Reliable event tracking and lifecycle definitions need to come before automation logic can work properly.</p>
+
+<h2><span class="n">09.</span>Measurement framework</h2>
+<p>Each flow needs a primary outcome.</p>
+<table>
+  <caption>Primary KPI by flow</caption>
+  <thead><tr><th>Flow</th><th>Primary KPI</th></tr></thead>
+  <tbody>
+    <tr><td>Onboarding</td><td>Setup completion rate.</td></tr>
+    <tr><td>Activation</td><td>Activation rate and time to first value.</td></tr>
+    <tr><td>Trial conversion</td><td>Trial-to-paid conversion.</td></tr>
+    <tr><td>Retention</td><td>Customer retention and product adoption.</td></tr>
+    <tr><td>Win-back</td><td>Reactivation rate.</td></tr>
+  </tbody>
+</table>
+<p>Supporting metrics include click-through rate, unsubscribe rate, complaint rate and conversion by segment.</p>
+<p>Email engagement should be considered alongside product and billing data, not as a replacement for them.</p>
+
+<h2><span class="n">10.</span>Final deliverables</h2>
+<ul>
+  <li>Lifecycle strategy and customer journey map.</li>
+  <li>Lifecycle assessment framework.</li>
+  <li>Behavioural segmentation model.</li>
+  <li>Five-flow automation architecture.</li>
+  <li>Entry, exit and suppression logic.</li>
+  <li>Messaging direction by lifecycle stage.</li>
+  <li>KPI and optimisation framework.</li>
+</ul>
+<p><strong>The thinking behind the work</strong></p>
+<p>A good lifecycle programme does not send the same message to everyone or keep sending emails after a customer's situation has changed.</p>
+<p>It recognises where someone is in their journey, understands what they need next and makes sure the communication reflects that.</p>
+<p>That's what the proposed Rillwork lifecycle system is designed to achieve.</p>
+
+<hr class="foot-rule" />
+<p class="sign"><b>Favour Robert</b>Lifecycle and email strategy · Lagos, Nigeria</p>
+
+</body>
+</html>

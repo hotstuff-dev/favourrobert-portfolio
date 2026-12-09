@@ -1,0 +1,5 @@
+# Nothing here blocks crawling — the whole site is public.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.favourrobert.com/sitemap.xml

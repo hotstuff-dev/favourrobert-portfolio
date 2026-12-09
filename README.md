@@ -15,8 +15,7 @@ portfolio/
   ├── rillwork-lifecycle-strategy.html
   ├── rillwork-lead-capture.html
   ├── rillwork-activation.html
-  ├── dealintent-trial-to-paid.html
-  └── rillwork-retention-winback.html
+   └── rillwork-retention-winback.html
 ```
 
 `work/full/` holds the earlier long-form case pages, kept for reference.
@@ -24,9 +23,8 @@ portfolio/
 ## Before it goes live
 
 All links are live: email (`hello@favourrobert.com`), LinkedIn, Upwork, Calendly and the
-resume. The resume points at a shared
-Google Drive file, so if you delete or move it there, update the nav link in `index.html`
-(and make sure the file's sharing is still "anyone with the link").
+resume. The resume is served from `assets/favour-robert-cv.pdf`, so replace that file to
+update it — no code change needed.
 
 The `<figure>` blocks in the case-study pages point at files in `assets/work/`. A missing
 file hides its own figure, so the pages read fine without screenshots. Drop the real images

@@ -96,11 +96,11 @@
     letter-spacing: -0.02em;
     font-weight: 600;
   }
-  h2 .n { color: var(--orange); margin-right: 6px; }
+  h2 .n { color: var(--orange-text); margin-right: 6px; }
   h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 600; }
   p { margin: 0 0 16px; }
   ul { margin: 0 0 18px; padding-left: 22px; }
-  li::marker { color: var(--orange); }
+  li::marker { color: var(--orange-text); }
   li { margin-bottom: 6px; }
   strong { font-weight: 600; }
   em { font-style: italic; }
@@ -133,7 +133,7 @@
   ol.flow { margin: 0 0 22px; padding-left: 22px; }
   ol.flow li { margin-bottom: 8px; }
   .branch { color: var(--muted); }
-  .placeholder { color: var(--orange); }
+  .placeholder { color: var(--orange-text); }
 
   /* Flow diagrams. Each one is a single-column table so Docs can paste it:
      the node rows draw the trunk, the branch row splits into two cells, and
@@ -182,10 +182,10 @@
   }
   table.flow td.split table td b {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--orange);
+    color: var(--orange-text);
     font-weight: 600;
   }
   .topper-note { font-size: 13px; color: var(--muted); margin: -6px 0 20px; }
@@ -217,14 +217,14 @@
     top: 12px;
     font-size: 20px;
     line-height: 1;
-    color: var(--orange);
+    color: var(--orange-text);
     font-weight: 400;
   }
   .email[open] .email__head::after { content: "\2013"; }
   .email__num {
     font-size: 12px;
     letter-spacing: 0.08em;
-    color: var(--orange);
+    color: var(--orange-text);
     font-weight: 600;
   }
   .email__job { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
@@ -242,8 +242,9 @@
     margin: 10px 0 26px;
     padding: 18px 20px;
     background: var(--cream-deep);
-    border-left: 3px solid var(--orange);
-    border-radius: 0 8px 8px 0;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--orange);
+    border-radius: 8px;
   }
   .email__body p:last-child { margin-bottom: 0; }
   .foot-rule { margin: 64px 0 20px; border: 0; border-top: 1px solid var(--line); }
@@ -300,7 +301,7 @@
   <span><b>Deliverables</b> Audit concept, five-email sequence, segment and CTA logic</span>
 </p>
 
-<h2><span class="n">01.</span>The project</h2>
+<h2>The project</h2>
 <p>Rillwork is a workflow management platform for growing teams. It helps a team see what's being worked on, what's waiting and who is responsible for moving things forward.</p>
 <p>Knowing that tasks keep slipping does not make someone ready to try another platform. A team might know that ownership is unclear or that status meetings take too long without knowing why it keeps happening or what to change.</p>
 <p>The project starts before the product does. Instead of asking for a demo on the first touch, the journey gives the reader something to use on their own work, then builds to a product conversation.</p>
@@ -313,7 +314,7 @@
   <li>End with a trial invitation that asks for a real commitment, not a click.</li>
 </ul>
 
-<h2><span class="n">02.</span>The lead magnet: the Ops Audit</h2>
+<h2>The lead magnet: the Ops Audit</h2>
 <p>The Ops Audit is a one-page, nine-question resource built as a team exercise, not a product brochure.</p>
 <p>It asks teams to look at how work moves through their own operation: who owns a task, where it goes quiet, what waits on what and which meetings exist only to collect updates nobody can find.</p>
 <p><strong>Why a team audit</strong></p>
@@ -323,7 +324,7 @@
   <li>It gives the emails something real to build on: the questions the reader answered.</li>
 </ul>
 
-<h2><span class="n">03.</span>The sequence</h2>
+<h2>The sequence</h2>
 <p>Five emails, each with one job. The commitment asked for grows with the reader's understanding.</p>
 <table>
   <caption>The five emails</caption>
@@ -360,7 +361,7 @@
 </table>
 <p><strong>Goal:</strong> move a reader from downloading a resource to bringing their own work into the product.</p>
 
-<h2><span class="n">04.</span>The five emails, in full</h2>
+<h2>The five emails, in full</h2>
 
 <details class="email" open>
   <summary class="email__head">
@@ -523,7 +524,7 @@
   </div>
 </details>
 
-<h2><span class="n">05.</span>Decisions</h2>
+<h2>Decisions</h2>
 <h3>Start with a problem the reader already recognises.</h3>
 <p>The audit focuses on everyday operational frustrations rather than introducing product features too early. That gives the resource value beyond the product itself.</p>
 
@@ -539,7 +540,7 @@
 <h3>Increase the commitment gradually.</h3>
 <p>Calls to action follow the reader's understanding. First, download the resource. Then use it with the team, read the walkthrough, look at the product then finally consider a trial.</p>
 
-<h2><span class="n">06.</span>What I'd measure</h2>
+<h2>What I'd measure</h2>
 <p>The main question is whether the audit attracts teams who would benefit from Rillwork or just people who enjoy downloading checklists.</p>
 <ul>
   <li>How many subscribers open the Ops Audit after receiving it?</li>
@@ -549,7 +550,7 @@
 </ul>
 <p>I would also test the handoff from product introduction to trial invitation, to see whether the sequence gives readers enough before asking them to commit. The measure is a trial started, not an open or a click.</p>
 
-<h2><span class="n">07.</span>Final deliverables</h2>
+<h2>Final deliverables</h2>
 <ul>
   <li>Lead magnet concept and the nine-question Ops Audit.</li>
   <li>Five-email sequence, from delivery to trial invitation.</li>

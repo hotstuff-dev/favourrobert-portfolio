@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found · Favour Robert</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#F3EEE3" />
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  .notfound { max-width: 760px; margin: 0 auto; padding: clamp(72px, 12vw, 120px) var(--gutter); }
+  .notfound h1 { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+  .notfound p { font-size: 1.05rem; line-height: 1.6; color: var(--muted); max-width: 42ch; margin: 0 0 28px; text-wrap: pretty; }
+  .notfound__links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .notfound__links a { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 18px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+  .notfound__links a:hover { border-color: var(--orange); color: var(--orange-text); }
+  .notfound__links a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <main class="notfound">
+    <h1>That page has been <em>edited out.</em></h1>
+    <p>The address does not exist or has moved. Head back to the homepage, or go straight to the selected work.</p>
+    <nav class="notfound__links" aria-label="Ways back">
+      <a href="/">Back to the homepage</a>
+      <a href="/#work">Selected work</a>
+      <a href="/#contact">Get in touch</a>
+    </nav>
+  </main>
+</body>
+</html>

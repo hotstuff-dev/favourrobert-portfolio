@@ -96,11 +96,11 @@
     letter-spacing: -0.02em;
     font-weight: 600;
   }
-  h2 .n { color: var(--orange); margin-right: 6px; }
+  h2 .n { color: var(--orange-text); margin-right: 6px; }
   h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 600; }
   p { margin: 0 0 16px; }
   ul { margin: 0 0 18px; padding-left: 22px; }
-  li::marker { color: var(--orange); }
+  li::marker { color: var(--orange-text); }
   li { margin-bottom: 6px; }
   strong { font-weight: 600; }
   em { font-style: italic; }
@@ -154,10 +154,10 @@
   table.flow td.split table td { border: 1px solid var(--ink); text-align: left; background: var(--cream); }
   table.flow td.split table td b {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--orange);
+    color: var(--orange-text);
     font-weight: 600;
   }
   .topper-note { font-size: 13px; color: var(--muted); margin: -6px 0 20px; }
@@ -187,11 +187,11 @@
     top: 12px;
     font-size: 20px;
     line-height: 1;
-    color: var(--orange);
+    color: var(--orange-text);
     font-weight: 400;
   }
   .email[open] .email__head::after { content: "\2013"; }
-  .email__num { font-size: 12px; letter-spacing: 0.08em; color: var(--orange); font-weight: 600; }
+  .email__num { font-size: 12px; letter-spacing: 0.08em; color: var(--orange-text); font-weight: 600; }
   .email__job { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .email__subject { flex: 1 1 100%; font-size: 17px; font-weight: 600; color: var(--ink); }
   .email__row { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
@@ -199,11 +199,12 @@
     margin: 10px 0 26px;
     padding: 18px 20px;
     background: var(--cream-deep);
-    border-left: 3px solid var(--orange);
-    border-radius: 0 8px 8px 0;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--orange);
+    border-radius: 8px;
   }
   .email__body p:last-child { margin-bottom: 0; }
-  .placeholder { color: var(--orange); }
+  .placeholder { color: var(--orange-text); }
   .foot-rule { margin: 64px 0 20px; border: 0; border-top: 1px solid var(--line); }
   .sign { font-size: 14px; color: var(--muted); }
   .sign b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
@@ -258,7 +259,7 @@
   <span><b>Deliverables</b> Journey map, five emails, segments, triggers, suppression</span>
 </p>
 
-<h2><span class="n">01.</span>The project</h2>
+<h2>The project</h2>
 <p>Rillwork is an inbox-management tool. Users organise their email with rules: pick the emails to catch, decide what happens to them and let the rule run.</p>
 <p>The value arrives in one moment. A rule built in advance does nothing until a matching email lands. Then the inbox starts sorting itself. That moment is the milestone this project is built around: <strong>the first rule applied to a real email.</strong></p>
 <p>Signing up is easy. Reaching that moment is not, because it depends on three separate actions in order.</p>
@@ -270,13 +271,13 @@
 <p>Users stall at different points in that chain. Some never connect. Some connect and never build a rule. Some build a rule and never see it work.</p>
 <p>The sequence that existed before this project treated all three as one group: a feature tour, sent on a schedule, to everyone. Someone who had already connected an inbox got the same "start here" email as someone who had not opened the product.</p>
 
-<h2><span class="n">02.</span>The strategy</h2>
+<h2>The strategy</h2>
 <p><strong>One milestone.</strong> Connecting an inbox is setup. The first applied rule is the moment the reader gets something back, so every email points at it.</p>
 <p><strong>Behaviour over calendar.</strong> Each email fires on an event or on a defined silence. The moment the goal is met the email is removed. There are no day-three emails. There are emails for people who have gone quiet.</p>
 <p><strong>One job each.</strong> Every email has one objective and one primary CTA. The reader is never asked to connect an inbox and build a rule in the same message.</p>
 <p><strong>Stop when it works.</strong> Reaching the milestone ends the onboarding track and sends one email with a different job: a second rule.</p>
 
-<h2><span class="n">03.</span>The journey</h2>
+<h2>The journey</h2>
 
 <table class="flow">
   <caption>Onboarding flow · trigger to activation</caption>
@@ -320,7 +321,7 @@
 </table>
 <p><strong>Goal:</strong> move a new user from an account to a rule they have watched handle a real email.</p>
 
-<h2><span class="n">04.</span>The five emails, in full</h2>
+<h2>The five emails, in full</h2>
 
 <details class="email" open>
   <summary class="email__head">
@@ -416,7 +417,7 @@
   </div>
 </details>
 
-<h2><span class="n">05.</span>Decisions</h2>
+<h2>Decisions</h2>
 <h3>One milestone.</h3>
 <p>Connecting an inbox and creating a rule only set the product up. The line is drawn at the first applied rule because that is the point where the reader stops configuring the product and starts being helped by it.</p>
 
@@ -432,7 +433,7 @@
 <h3>End it quietly.</h3>
 <p>Someone who has not connected an inbox in two weeks is not stuck on a technical step. A further email asking again would be the same message with a different subject line. The sequence ends.</p>
 
-<h2><span class="n">06.</span>What I'd measure</h2>
+<h2>What I'd measure</h2>
 <p>The primary measure is the percentage of new signups who apply their first rule to a real email. Everything else supports that number rather than standing in for it.</p>
 <ul>
   <li>Inbox connection rate within seven days of signup.</li>
@@ -445,7 +446,7 @@
 <p>The milestone itself is the biggest assumption here. If users come back for something other than a first applied rule, every email below is aimed at the wrong moment. Subject line tests would then be optimising a sequence pointed at the wrong thing.</p>
 <p>After that I would test 02 as a single line with one button, to see whether the explanation of the hesitation earns its length. I would also test 04 at 24 hours against 72 to find out whether a shorter wait improves the activation rate or just produces more "is this working" replies.</p>
 
-<h2><span class="n">07.</span>Final deliverables</h2>
+<h2>Final deliverables</h2>
 <ul>
   <li>Customer journey and onboarding flow, from signup to first applied rule.</li>
   <li>Five complete emails with subject lines and preheaders.</li>

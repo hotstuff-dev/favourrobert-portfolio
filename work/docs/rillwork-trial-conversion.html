@@ -96,11 +96,11 @@
     letter-spacing: -0.02em;
     font-weight: 600;
   }
-  h2 .n { color: var(--orange); margin-right: 6px; }
+  h2 .n { color: var(--orange-text); margin-right: 6px; }
   h3 { margin: 32px 0 8px; font-size: 17px; font-weight: 600; }
   p { margin: 0 0 16px; }
   ul, ol { margin: 0 0 18px; padding-left: 22px; }
-  li::marker { color: var(--orange); }
+  li::marker { color: var(--orange-text); }
   li { margin-bottom: 6px; }
   strong { font-weight: 600; }
   em { font-style: italic; }
@@ -147,10 +147,10 @@
   table.flow td.split table td { border: 1px solid var(--ink); text-align: left; background: var(--cream); }
   table.flow td.split table td b {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--orange);
+    color: var(--orange-text);
     font-weight: 600;
   }
   .topper-note { font-size: 13px; color: var(--muted); margin: -6px 0 20px; }
@@ -177,11 +177,11 @@
     top: 12px;
     font-size: 20px;
     line-height: 1;
-    color: var(--orange);
+    color: var(--orange-text);
     font-weight: 400;
   }
   .email[open] .email__head::after { content: "\2013"; }
-  .email__num { font-size: 12px; letter-spacing: 0.08em; color: var(--orange); font-weight: 600; }
+  .email__num { font-size: 12px; letter-spacing: 0.08em; color: var(--orange-text); font-weight: 600; }
   .email__job { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .email__subject { flex: 1 1 100%; font-size: 17px; font-weight: 600; color: var(--ink); }
   .email__row { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
@@ -189,11 +189,12 @@
     margin: 10px 0 26px;
     padding: 18px 20px;
     background: var(--cream-deep);
-    border-left: 3px solid var(--orange);
-    border-radius: 0 8px 8px 0;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--orange);
+    border-radius: 8px;
   }
   .email__body p:last-child { margin-bottom: 0; }
-  .placeholder { color: var(--orange); }
+  .placeholder { color: var(--orange-text); }
   .foot-rule { margin: 64px 0 20px; border: 0; border-top: 1px solid var(--line); }
   .sign { font-size: 14px; color: var(--muted); }
   .sign b { display: block; color: var(--ink); font-weight: 600; font-size: 16px; }
@@ -248,7 +249,7 @@
   <span><b>Deliverables</b> Journey map, five emails, segments, triggers, suppression</span>
 </p>
 
-<h2><span class="n">01.</span>The project</h2>
+<h2>The project</h2>
 <p>Rillwork is a workflow platform for growing teams. Every task has one owner, a status and a named blocker on anything stuck. The product earns its place the first time someone answers "where is that?" by looking rather than asking.</p>
 <p>The trial is fourteen days and needs no card. That removes the barrier at the start and leaves every decision to the end, which is where trial sequences usually go wrong. A user who has not yet seen the product work has nothing to decide about. A reminder that their trial is ending gives them a deadline without giving them a reason.</p>
 <p>The sequence starts from the other end: what has to happen in the fourteen days for the upgrade to be an obvious decision.</p>
@@ -256,13 +257,13 @@
 <p>What needs to happen between someone starting a trial and deciding the product is worth paying for?</p>
 <p>My answer is one behaviour. A board where five tasks carry a status, with at least one blocker named. Below that line the board is a list. A list is what the reader already has.</p>
 
-<h2><span class="n">02.</span>The strategy</h2>
+<h2>The strategy</h2>
 <p><strong>One milestone and one deadline.</strong> Four of the five emails hang off the milestone. Two hang off the date, because a deadline is the one thing that genuinely is a date.</p>
 <p><strong>No reminder without a reason.</strong> Every email that asks for an upgrade first shows what the reader has built. Email 03 exists purely to make that connection before the deadline does any work.</p>
 <p><strong>Say what expiry means.</strong> The brief asks for accurate post-trial access and that is the right standard. A deadline email that guesses is worse than one that says less.</p>
 <p><strong>No manufactured pressure.</strong> The trial ends when it ends. No countdown, no discount that expires tonight, no language the product cannot back up.</p>
 
-<h2><span class="n">03.</span>The journey</h2>
+<h2>The journey</h2>
 
 <table class="flow">
   <caption>Trial flow · start to upgrade or expiry</caption>
@@ -301,7 +302,7 @@
 </table>
 <p><strong>Goal:</strong> turn a trial user into a paying customer, or let them leave cleanly on the last day.</p>
 
-<h2><span class="n">04.</span>The five emails, in full</h2>
+<h2>The five emails, in full</h2>
 
 <details class="email" open>
   <summary class="email__head">
@@ -413,7 +414,7 @@
   </div>
 </details>
 
-<h2><span class="n">05.</span>Decisions</h2>
+<h2>Decisions</h2>
 <h3>Built around a behaviour, not a calendar.</h3>
 <p>The trial offers 14 days. A sequence that divides those days into five equal slots assumes everyone moves at the same speed. The audience does not. Only the two deadline emails are date-driven, because a deadline is the one thing where the date is the message.</p>
 
@@ -429,7 +430,7 @@
 <h3>No pressure the product can't support.</h3>
 <p>The trial ends when it ends. Email 05 says so once and then explains that nothing is charged, since there was never a card. A sequence that invents urgency trains readers to distrust the next deadline.</p>
 
-<h2><span class="n">06.</span>What I'd measure</h2>
+<h2>What I'd measure</h2>
 <p>The primary measure is the share of eligible trial users who upgrade to a paid plan. Everything else explains that number rather than replacing it.</p>
 <ul>
   <li>Trial-to-paid conversion rate.</li>
@@ -445,7 +446,7 @@
 <p>After that, in this order: behaviour-based messaging against generic reminders, to justify the architecture rather than improve it. Value-led 03 against deadline-led 03. The day-11 email against day 9. And on 05, "Keep my board" against "Choose a plan", since one is framed as loss and the other as commitment.</p>
 <p><strong>What I would not test:</strong> open rate. It moves with the subject line and the reader's phone and says nothing about a purchase decision.</p>
 
-<h2><span class="n">07.</span>Final deliverables</h2>
+<h2>Final deliverables</h2>
 <ul>
   <li>Customer journey and trial conversion flow.</li>
   <li>Five complete emails with subject lines and preheaders.</li>
